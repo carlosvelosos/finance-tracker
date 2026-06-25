@@ -436,6 +436,46 @@ The settings module allows the owner to configure workspace behavior including b
 
 ---
 
+## FR-17: Multi-Table Aggregation and Custom Analysis `[EXIST]`
+
+### 3.17.1 Description
+
+An advanced aggregation interface allows the owner to dynamically select multiple transaction tables from any banks and time periods, then view aggregated transactions and category charts across the custom selection with net value tracking per table.
+
+### 3.17.2 User Stories
+
+- As the owner, I can check one or more tables from a sidebar list so I can compose a custom multi-table view.
+- As the owner, I can see all transactions from my selected tables in a unified table with source table visibility.
+- As the owner, I can navigate to a dedicated category chart view that shows spending patterns across my selected tables.
+- As the owner, I can view a category breakdown bar chart across my selected tables showing total amounts per category.
+- As the owner, I can see a net value summary per table showing transaction count and running balance.
+- As the owner, my table selections are persisted so when I return to this page, my previous selection is restored.
+
+### 3.17.3 Acceptance Criteria
+
+- A right-side panel lists all discoverable transaction tables with checkboxes for multi-selection.
+- Buttons for "Select All" and "Deselect All" are available in the panel.
+- Aggregated transactions view shows all selected tables' data combined into one table with columns: date, description, amount, category, balance, bank, and source table.
+- Transactions are separated into two accordion sections: "Main Transactions" (excluding automatic debits) and "Automatic Debit & Invoice Payments" (filtered for payment-related categories).
+- A net value summary card shows each table with: display name, transaction count, and calculated net value (sum of amounts excluding automatic debits).
+- A net value chart visualizes balance trends across selected tables over time.
+- A dedicated `/global_2/chart` page provides a category bar chart view showing total amounts per category across the selected tables, excluding invoice and payment categories.
+- Category chart applies the same table selections from the main page and excludes the same transaction types.
+- Table selections persist to browser localStorage and are restored on page load across both the main view and chart view.
+- If no tables are selected, a clear prompt guides the user to select tables from the panel.
+- A "Refresh Data" button allows the user to manually trigger aggregation recalculation from selected tables.
+
+### 3.17.4 Business Rules
+
+- Table discovery is dynamic; no code changes required to add or remove tables.
+- Automatic debit and payment-related transactions (PAGTO DEBITO AUTOMATICO, etc.) are filtered into a separate section for clarity.
+- Net value calculation excludes automatic debit transactions to avoid distorting account balances.
+- Aggregation queries the selected tables directly; no pre-materialized aggregation tables are required.
+- Chart data reflects the same exclusions as the table view (no invoices, payments, or salary/investment transactions).
+- The category chart view is accessible via a dedicated route and shares state management with the main aggregation page.
+
+---
+
 ## FR-11: Data Export `[NEW: G1]`
 
 ### 3.11.1 Description
@@ -815,39 +855,40 @@ The following items were not fully resolved during stakeholder review and requir
 
 The following features were discovered in the existing codebase and **intentionally excluded** from the new application specification:
 
-| Feature                          | Original location                                                         | Reason for exclusion                               |
-| -------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
-| Gmail OAuth integration          | `app/email-client/`, `app/api/smart-fetch/`, `lib/utils/emailParser.ts`   | Out of scope per stakeholder decision              |
-| Email export merge tool          | `app/email-merge/`, `scripts/merge-gmail-exports.js`                      | Dependent on excluded email feature                |
-| Smart email file storage         | `lib/utils/emailStorage.ts`, `privat/data/email/`                         | Dependent on excluded email feature                |
-| Family finance module            | `app/family/`, family hooks                                               | Out of scope per stakeholder decision              |
-| Family analytics charts          | Portions of `app/dashboard/`                                              | Out of scope per stakeholder decision              |
-| Code/function analysis tools     | `app/global_2/`, `app/api/function-reports/`, `scripts/scan-functions.js` | Developer tooling, not user-facing finance feature |
-| Apple OAuth sign-in              | `app/auth/login/page.tsx`                                                 | Excluded; Google-only per stakeholder decision     |
-| Typing animation welcome screen  | `app/welcome/page.tsx`                                                    | Replaced by improved operational welcome page      |
-| Hardcoded user ID access control | `components/protected-route.tsx`                                          | Replaced by config-driven allowlist                |
+| Feature                          | Original location                                                       | Reason for exclusion                               |
+| -------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------- |
+| Gmail OAuth integration          | `app/email-client/`, `app/api/smart-fetch/`, `lib/utils/emailParser.ts` | Out of scope per stakeholder decision              |
+| Email export merge tool          | `app/email-merge/`, `scripts/merge-gmail-exports.js`                    | Dependent on excluded email feature                |
+| Smart email file storage         | `lib/utils/emailStorage.ts`, `privat/data/email/`                       | Dependent on excluded email feature                |
+| Family finance module            | `app/family/`, family hooks                                             | Out of scope per stakeholder decision              |
+| Family analytics charts          | Portions of `app/dashboard/`                                            | Out of scope per stakeholder decision              |
+| Code/function analysis tools     | `app/api/function-reports/`, `scripts/scan-functions.js`                | Developer tooling, not user-facing finance feature |
+| Apple OAuth sign-in              | `app/auth/login/page.tsx`                                               | Excluded; Google-only per stakeholder decision     |
+| Typing animation welcome screen  | `app/welcome/page.tsx`                                                  | Replaced by improved operational welcome page      |
+| Hardcoded user ID access control | `components/protected-route.tsx`                                        | Replaced by config-driven allowlist                |
 
 ---
 
 # 10. Traceability Matrix
 
-| Requirement             | Source artifact                                                              | Decision                             |
-| ----------------------- | ---------------------------------------------------------------------------- | ------------------------------------ |
-| FR-01                   | `app/auth/`, `context/AuthContext.tsx`, `components/protected-route.tsx`     | Included (improved)                  |
-| FR-02                   | `app/welcome/page.tsx`                                                       | Included (improved)                  |
-| FR-03                   | `app/upload/`, `app/actions/fileActions.ts`, `lib/utils/bankProcessors.ts`   | Included as-is                       |
-| FR-04                   | `app/actions/conflictAnalysis.ts`, `components/MergeConflictDialog.tsx`      | Included                             |
-| FR-05                   | `app/actions/categoryAnalysis.ts`, `components/CategoryAssignmentDialog.tsx` | Included (improved)                  |
-| FR-06                   | `app/global/`, `components/UpdateAggregatedButton.tsx`                       | Included                             |
-| FR-07                   | `app/dashboard/`, `app/monthly-summary/`, bank-specific pages                | Included (family analytics excluded) |
-| FR-08                   | `app/investments/`, `app/api/investments/`, `app/api/yahoo/`                 | Included                             |
-| FR-09                   | `app/recurrent/`, `app/types/bill.ts`                                        | Included                             |
-| FR-10                   | `app/profile/`                                                               | Included                             |
-| FR-11                   | _(not present in codebase)_                                                  | New — gap G1                         |
-| FR-12                   | _(not present in codebase)_                                                  | New — gap G2                         |
-| FR-13                   | _(not present in codebase)_                                                  | New — gap G3                         |
-| FR-14                   | _(not present in codebase)_                                                  | New — gap G5                         |
-| FR-15                   | _(not present in codebase)_                                                  | New — gap G6                         |
-| FR-16                   | _(not present in codebase)_                                                  | New — gap G8                         |
-| NFR (theme persistence) | `components/ClientThemeLoader.tsx`                                           | Improved — gap G7                    |
-| NFR (access control)    | `components/protected-route.tsx`                                             | Improved — gap G4                    |
+| Requirement             | Source artifact                                                                                                                       | Decision                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| FR-01                   | `app/auth/`, `context/AuthContext.tsx`, `components/protected-route.tsx`                                                              | Included (improved)                  |
+| FR-02                   | `app/welcome/page.tsx`                                                                                                                | Included (improved)                  |
+| FR-03                   | `app/upload/`, `app/actions/fileActions.ts`, `lib/utils/bankProcessors.ts`                                                            | Included as-is                       |
+| FR-04                   | `app/actions/conflictAnalysis.ts`, `components/MergeConflictDialog.tsx`                                                               | Included                             |
+| FR-05                   | `app/actions/categoryAnalysis.ts`, `components/CategoryAssignmentDialog.tsx`                                                          | Included (improved)                  |
+| FR-06                   | `app/global/`, `components/UpdateAggregatedButton.tsx`                                                                                | Included                             |
+| FR-07                   | `app/dashboard/`, `app/monthly-summary/`, bank-specific pages                                                                         | Included (family analytics excluded) |
+| FR-08                   | `app/investments/`, `app/api/investments/`, `app/api/yahoo/`                                                                          | Included                             |
+| FR-09                   | `app/recurrent/`, `app/types/bill.ts`                                                                                                 | Included                             |
+| FR-10                   | `app/profile/`                                                                                                                        | Included                             |
+| FR-17                   | `app/global_2/page.tsx`, `app/global_2/chart/page.tsx`, `context/TableSelectionContext.tsx`, `lib/hooks/useAggregatedTransactions.ts` | Included `[EXIST]`                   |
+| FR-11                   | _(not present in codebase)_                                                                                                           | New — gap G1                         |
+| FR-12                   | _(not present in codebase)_                                                                                                           | New — gap G2                         |
+| FR-13                   | _(not present in codebase)_                                                                                                           | New — gap G3                         |
+| FR-14                   | _(not present in codebase)_                                                                                                           | New — gap G5                         |
+| FR-15                   | _(not present in codebase)_                                                                                                           | New — gap G6                         |
+| FR-16                   | _(not present in codebase)_                                                                                                           | New — gap G8                         |
+| NFR (theme persistence) | `components/ClientThemeLoader.tsx`                                                                                                    | Improved — gap G7                    |
+| NFR (access control)    | `components/protected-route.tsx`                                                                                                      | Improved — gap G4                    |

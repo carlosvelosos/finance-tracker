@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FINKER Future Application Map</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --text: #122030;
+        --muted: #5c6b7a;
+        --border: #d6deea;
+        --shadow: 0 8px 24px rgba(20, 42, 74, 0.12);
+
+        --auth: #3b82f6;
+        --public: #0ea5a4;
+        --core: #6366f1;
+        --data: #10b981;
+        --analytics: #f59e0b;
+        --finance: #ef4444;
+        --settings: #8b5cf6;
+        --wizards: #14b8a6;
+        --dialogs: #f97316;
+        --system: #64748b;
+        --phase2: #475569;
+        --highlight: #111827;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 15%, #e9f5ff 0%, var(--bg) 45%),
+          radial-gradient(circle at 85% 5%, #f2fce7 0%, transparent 35%),
+          var(--bg);
+        min-height: 100vh;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        grid-template-areas:
+          "header header"
+          "summary summary"
+          "toolbar toolbar"
+          "map details";
+        gap: 12px;
+        padding: 14px;
+        height: 100vh;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .header {
+        grid-area: header;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .title-wrap h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+
+      .title-wrap p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+
+      .btn {
+        border: 1px solid #b9c6d8;
+        background: linear-gradient(180deg, #ffffff, #f2f6fb);
+        border-radius: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+        color: #16324f;
+        font-weight: 600;
+      }
+
+      .btn:hover {
+        filter: brightness(0.98);
+      }
+
+      .btn.primary {
+        background: linear-gradient(180deg, #1f67cc, #1a56aa);
+        border-color: #1a56aa;
+        color: #fff;
+      }
+
+      .summary {
+        grid-area: summary;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(120px, 1fr));
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .metric {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        background: #fbfdff;
+      }
+
+      .metric h3 {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .metric p {
+        margin: 6px 0 0;
+        font-size: 23px;
+        font-weight: 700;
+      }
+
+      .toolbar {
+        grid-area: toolbar;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .toolbar-section {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        background: #fbfdff;
+        min-height: 92px;
+      }
+
+      .toolbar-section h2 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.45px;
+      }
+
+      .search-wrap {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .search-wrap input {
+        width: min(380px, 100%);
+        border: 1px solid #b9c6d8;
+        border-radius: 10px;
+        padding: 8px 10px;
+        background: #fff;
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .filters select {
+        border: 1px solid #b9c6d8;
+        border-radius: 10px;
+        padding: 7px 9px;
+        background: #fff;
+      }
+
+      .legend-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .legend-item {
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 4px 10px;
+        font-size: 12px;
+        color: #172a3f;
+        background: #fff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .legend-item .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+
+      .legend-item[data-disabled="true"] {
+        opacity: 0.35;
+      }
+
+      .map-wrap {
+        grid-area: map;
+        position: relative;
+        overflow: hidden;
+        min-height: 0;
+      }
+
+      #cy {
+        width: 100%;
+        height: 100%;
+        min-height: 480px;
+      }
+
+      .map-hint {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 6px 9px;
+        font-size: 12px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .details {
+        grid-area: details;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      .details header {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .details h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+
+      .details .subtitle {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .details-content {
+        padding: 12px;
+        overflow: auto;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .details-content .block {
+        margin-bottom: 14px;
+      }
+
+      .details-content h3 {
+        margin: 0 0 6px;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+        letter-spacing: 0.45px;
+      }
+
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .chip {
+        border-radius: 999px;
+        background: #edf3fb;
+        border: 1px solid #cad8ea;
+        padding: 3px 8px;
+        font-size: 12px;
+        color: #1d3550;
+      }
+
+      .connections-list {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .connections-list li {
+        margin-bottom: 3px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      @media (max-width: 1200px) {
+        .app-shell {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto auto auto minmax(400px, 1fr) auto;
+          grid-template-areas:
+            "header"
+            "summary"
+            "toolbar"
+            "map"
+            "details";
+          height: auto;
+          min-height: 100vh;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .summary {
+          grid-template-columns: repeat(2, minmax(120px, 1fr));
+        }
+
+        .details {
+          min-height: 300px;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .app-shell {
+          display: block;
+          height: auto;
+          padding: 0;
+        }
+
+        .header-actions,
+        .toolbar,
+        .map-hint {
+          display: none !important;
+        }
+
+        .header,
+        .summary,
+        .map-wrap,
+        .details {
+          box-shadow: none;
+          border: 1px solid #ccc;
+          margin: 8px;
+        }
+
+        #cy {
+          height: 820px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="header card">
+        <div class="title-wrap">
+          <h1>FINKER Future Application Map</h1>
+          <p>
+            Interactive architecture and navigation map derived only from the
+            SRS and UI Blueprint documents.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="fitBtn">Fit View</button>
+          <button class="btn" id="resetBtn">Reset Highlights</button>
+          <button class="btn" id="collapseBtn">Collapse All Modules</button>
+          <button class="btn" id="expandBtn">Expand All Modules</button>
+          <button class="btn" id="pngBtn">Export PNG</button>
+          <button class="btn" id="svgBtn">Export SVG</button>
+          <button class="btn primary" id="pdfBtn">Print to PDF</button>
+        </div>
+      </section>
+
+      <section class="summary card" id="summaryCards"></section>
+
+      <section class="toolbar card">
+        <div class="toolbar-section">
+          <h2>Search</h2>
+          <div class="search-wrap">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search page name, route, or module..."
+            />
+            <button class="btn" id="clearSearchBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="toolbar-section">
+          <h2>Filters</h2>
+          <div class="filters">
+            <label for="phaseFilter" class="muted">Phase</label>
+            <select id="phaseFilter">
+              <option value="all">All</option>
+              <option value="MVP">MVP</option>
+              <option value="Phase 2">Phase 2</option>
+            </select>
+            <label for="roleFilter" class="muted">Role</label>
+            <select id="roleFilter">
+              <option value="all">All Roles</option>
+            </select>
+            <label for="typeFilter" class="muted">Type</label>
+            <select id="typeFilter">
+              <option value="all">All Types</option>
+              <option value="Page">Page</option>
+              <option value="Wizard">Wizard</option>
+              <option value="Dialog">Dialog</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-section">
+          <h2>Module Legend (Click to Expand/Collapse)</h2>
+          <div class="legend-grid" id="legend"></div>
+        </div>
+      </section>
+
+      <section class="map-wrap card">
+        <div id="cy"></div>
+        <div class="map-hint">
+          Drag nodes, scroll to zoom, drag canvas to pan, click any page for
+          details.
+        </div>
+      </section>
+
+      <aside class="details card">
+        <header>
+          <h2 id="detailsTitle">Select a node</h2>
+          <p class="subtitle" id="detailsSubtitle">
+            Click any page, wizard, or dialog node to inspect relationships and
+            references.
+          </p>
+        </header>
+        <div class="details-content" id="detailsContent">
+          <p class="muted">No page selected.</p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-svg@0.4.0/cytoscape-svg.min.js"></script>
+    <script>
+      const modules = {
+        "Public Access": { color: "var(--public)" },
+        Authentication: { color: "var(--auth)" },
+        "Core App": { color: "var(--core)" },
+        "Transactions & Aggregation": { color: "var(--data)" },
+        Analytics: { color: "var(--analytics)" },
+        "Finance Operations": { color: "var(--finance)" },
+        "Settings & Admin": { color: "var(--settings)" },
+        Wizards: { color: "var(--wizards)" },
+        Dialogs: { color: "var(--dialogs)" },
+        System: { color: "var(--system)" },
+      };
+
+      const nodes = [
+        {
+          id: "APP-001",
+          name: "Landing Page",
+          route: "/",
+          module: "Public Access",
+          type: "Page",
+          description:
+            "Public landing experience with product value, trust statement, and Google sign-in CTA.",
+          roles: ["Unauthenticated Visitor"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-01",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-001",
+          ],
+        },
+        {
+          id: "APP-002",
+          name: "Sign In Gateway",
+          route: "/auth/* (gateway)",
+          module: "Authentication",
+          type: "Page",
+          description:
+            "Google OAuth entry with redirect handling, errors, and existing-session routing.",
+          roles: [
+            "Unauthenticated Visitor",
+            "Owner/Administrator",
+            "Authenticated Unauthorized User",
+          ],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-01",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-002",
+          ],
+        },
+        {
+          id: "APP-003",
+          name: "Unauthorized Access",
+          route: "/unauthorized",
+          module: "Authentication",
+          type: "Page",
+          description:
+            "Access denied page for signed-in but non-approved users with recovery actions.",
+          roles: ["Authenticated Unauthorized User"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-01",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-003",
+          ],
+        },
+        {
+          id: "APP-004",
+          name: "Request Access / Contact",
+          route: "Not explicitly specified",
+          module: "Public Access",
+          type: "Page",
+          description:
+            "Public contact/request-access form with validated email submission and feedback states.",
+          roles: ["Unauthenticated Visitor", "Authenticated Unauthorized User"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-01",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-004",
+          ],
+        },
+        {
+          id: "APP-101",
+          name: "Welcome Launchpad",
+          route: "Not explicitly specified",
+          module: "Core App",
+          type: "Page",
+          description:
+            "Post-login operational launchpad with first-run checklist, import status, and quick actions.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-02",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-101",
+          ],
+        },
+        {
+          id: "NAV-001",
+          name: "Authenticated App Shell / Global Navigation",
+          route: "Shared shell (authenticated routes)",
+          module: "Core App",
+          type: "Page",
+          description:
+            "Centralized navigation layer for authenticated users, providing cross-module access via primary and secondary navigation.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-13 (persistent navigation bar)",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: P0-03/P0-04 navigation shell",
+          ],
+        },
+        {
+          id: "APP-102",
+          name: "Financial Dashboard",
+          route: "Not explicitly specified",
+          module: "Analytics",
+          type: "Page",
+          description:
+            "High-level financial KPIs and charts across all banks with date range filtering.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-07",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-102",
+          ],
+        },
+        {
+          id: "APP-103",
+          name: "Monthly Summary",
+          route: "Not explicitly specified",
+          module: "Analytics",
+          type: "Page",
+          description:
+            "Year-based monthly overview table with currency context and export entry point.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-07",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-103",
+          ],
+        },
+        {
+          id: "APP-104",
+          name: "Statement Upload Workspace",
+          route: "Not explicitly specified",
+          module: "Transactions & Aggregation",
+          type: "Page",
+          description:
+            "Upload host page listing supported sources and launching the ingestion wizard.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-03",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-104",
+          ],
+        },
+        {
+          id: "APP-107",
+          name: "Account Transactions (Template)",
+          route: "Not explicitly specified",
+          module: "Transactions & Aggregation",
+          type: "Page",
+          description:
+            "Per-account transaction table with filters, inline edits, lock controls, and export flow.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-03/FR-05/FR-11",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-107",
+          ],
+        },
+        {
+          id: "APP-108",
+          name: "Unified Global Transactions",
+          route: "Not explicitly specified",
+          module: "Transactions & Aggregation",
+          type: "Page",
+          description:
+            "Cross-bank transaction view with aggregation refresh, filters, and source labels.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-06/FR-11",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-108",
+          ],
+        },
+        {
+          id: "APP-109",
+          name: "Custom Multi-Table Aggregation",
+          route: "Not explicitly specified",
+          module: "Transactions & Aggregation",
+          type: "Page",
+          description:
+            "Selectable multi-table aggregation workspace with persisted table selection and net summaries.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-17",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-109",
+          ],
+        },
+        {
+          id: "APP-110",
+          name: "Custom Multi-Table Category Chart",
+          route: "/global_2/chart",
+          module: "Analytics",
+          type: "Page",
+          description:
+            "Category bar-chart analysis for current multi-table selection with exclusions and accessibility fallback.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-17",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-110",
+          ],
+        },
+        {
+          id: "APP-111",
+          name: "Account Analytics (Template)",
+          route: "Not explicitly specified",
+          module: "Analytics",
+          type: "Page",
+          description:
+            "Per-account analytics tabs: overview, category distribution, and trends.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-07",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-111",
+          ],
+        },
+        {
+          id: "APP-112",
+          name: "Global Analytics",
+          route: "Not explicitly specified",
+          module: "Analytics",
+          type: "Page",
+          description:
+            "Cross-bank comparative analytics with bank multi-select and accessibility-safe chart encoding.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-07",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-112",
+          ],
+        },
+        {
+          id: "APP-113",
+          name: "Investments",
+          route: "Not explicitly specified",
+          module: "Finance Operations",
+          type: "Page",
+          description:
+            "Investment fund management page with market refresh, inline monthly edits, and CRUD entry points.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-08",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-113",
+          ],
+        },
+        {
+          id: "APP-114",
+          name: "Recurring Bills",
+          route: "Not explicitly specified",
+          module: "Finance Operations",
+          type: "Page",
+          description:
+            "Year-based recurring bills matrix with per-month status, payment method, and value overrides.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-09",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-114",
+          ],
+        },
+        {
+          id: "APP-115",
+          name: "Budgets and Spending Goals",
+          route: "Not explicitly specified",
+          module: "Finance Operations",
+          type: "Page",
+          description:
+            "Budget configuration and variance tracking by category across selected periods.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-12",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-115",
+          ],
+        },
+        {
+          id: "APP-116",
+          name: "Alerts Center",
+          route: "Not explicitly specified",
+          module: "Settings & Admin",
+          type: "Page",
+          description:
+            "Alert inbox with type tabs, dismiss actions, and deep links to related records.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-13",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-116",
+          ],
+        },
+        {
+          id: "APP-118",
+          name: "Profile and Settings",
+          route: "Not explicitly specified",
+          module: "Settings & Admin",
+          type: "Page",
+          description:
+            "Workspace settings for account labels, active status, theme preference, and alert lead-time.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-10/FR-13/FR-15",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-118",
+          ],
+        },
+        {
+          id: "APP-119",
+          name: "Audit Trail",
+          route: "Not explicitly specified",
+          module: "Settings & Admin",
+          type: "Page",
+          description:
+            "Append-only audit log with filters and change diff visibility.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-14",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-119",
+          ],
+        },
+        {
+          id: "APP-120",
+          name: "Backup and Restore",
+          route: "Not explicitly specified",
+          module: "Settings & Admin",
+          type: "Page",
+          description:
+            "Snapshot management and restore initiation for transaction data sets.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-15",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-120",
+          ],
+        },
+        {
+          id: "APP-901",
+          name: "Not Found",
+          route: "Not explicitly specified",
+          module: "System",
+          type: "Page",
+          description:
+            "Not-found error surface with context-aware route actions.",
+          roles: [
+            "Unauthenticated Visitor",
+            "Owner/Administrator",
+            "Authenticated Unauthorized User",
+          ],
+          phase: "MVP",
+          refs: ["UI_BLUEPRINT_IMPLEMENTATION.md: APP-901"],
+        },
+        {
+          id: "APP-902",
+          name: "Unexpected Error",
+          route: "Not explicitly specified",
+          module: "System",
+          type: "Page",
+          description:
+            "Generic non-sensitive error page with retry and dashboard fallback.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: ["UI_BLUEPRINT_IMPLEMENTATION.md: APP-902"],
+        },
+        {
+          id: "APP-903",
+          name: "Offline",
+          route: "Not explicitly specified",
+          module: "System",
+          type: "Page",
+          description:
+            "Offline status surface with retry and recovery notification behavior.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: ["UI_BLUEPRINT_IMPLEMENTATION.md: APP-903"],
+        },
+        {
+          id: "MOD-201",
+          name: "Duplicate Conflict Resolution Dialog",
+          route: "Inline modal/step in WIZ-301",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Duplicate conflict decision workflow using confidence tiers and bulk actions.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-04",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-201",
+          ],
+        },
+        {
+          id: "MOD-202",
+          name: "Category Assignment Queue",
+          route: "Inline modal/step in WIZ-301",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Human-in-the-loop category assignment and explainability review queue.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-05",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-202",
+          ],
+        },
+        {
+          id: "MOD-203",
+          name: "Clear Table Confirmation",
+          route: "Modal dialog",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Destructive clear-table confirmation requiring typed table-name verification.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-03",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-203",
+          ],
+        },
+        {
+          id: "MOD-204",
+          name: "Export Options Dialog",
+          route: "Modal dialog",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Data export format/scope dialog for transaction views and monthly summary.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-11",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-204",
+          ],
+        },
+        {
+          id: "MOD-205",
+          name: "Save Settings Confirmation",
+          route: "Modal dialog",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Settings save confirmation summarizing pending changes before commit.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-10",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-205",
+          ],
+        },
+        {
+          id: "MOD-206",
+          name: "Restore Impact Confirmation",
+          route: "Step modal in WIZ-302",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Restore step showing snapshot impact and replacement warning.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-15",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-206",
+          ],
+        },
+        {
+          id: "MOD-207",
+          name: "Restore Final Confirmation",
+          route: "Step modal in WIZ-302",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Final restore confirmation requiring typed keyword before destructive execution.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-15",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-207",
+          ],
+        },
+        {
+          id: "MOD-208",
+          name: "Add/Edit Bill Dialog",
+          route: "Modal dialog",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Recurring bill create/edit form with validation and country-driven currency context.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-09",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-208",
+          ],
+        },
+        {
+          id: "MOD-209",
+          name: "Add/Edit Investment Fund Dialog",
+          route: "Modal dialog",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Investment fund create/edit/delete interaction surface.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-08",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-209",
+          ],
+        },
+        {
+          id: "MOD-210",
+          name: "Add/Edit Budget Rule Dialog",
+          route: "Modal dialog",
+          module: "Dialogs",
+          type: "Dialog",
+          description:
+            "Budget rule form for category, amount, and currency definition.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-12",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: MOD-210",
+          ],
+        },
+        {
+          id: "WIZ-301",
+          name: "Upload Wizard",
+          route: "Wizard flow",
+          module: "Wizards",
+          type: "Wizard",
+          description:
+            "Five-step ingestion wizard covering source select, upload, parse, conflict resolution, and category review.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-03/FR-04/FR-05",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: WIZ-301",
+          ],
+        },
+        {
+          id: "WIZ-302",
+          name: "Restore Wizard",
+          route: "Wizard flow",
+          module: "Wizards",
+          type: "Wizard",
+          description:
+            "Backup restore sequence including selection, confirmations, progress, and completion summary.",
+          roles: ["Owner/Administrator"],
+          phase: "Phase 2",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-15",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: APP-120 references WIZ-302",
+          ],
+        },
+        {
+          id: "WIZ-303",
+          name: "First-Run Checklist",
+          route: "Inline guided wizard",
+          module: "Wizards",
+          type: "Wizard",
+          description:
+            "Three-step first-run onboarding checklist linked to key setup actions.",
+          roles: ["Owner/Administrator"],
+          phase: "MVP",
+          refs: [
+            "REQUIREMENTS_SPECIFICATION.md: FR-02",
+            "UI_BLUEPRINT_IMPLEMENTATION.md: WIZ-303",
+          ],
+        },
+      ];
+
+      const edges = [
+        {
+          id: "E-001",
+          source: "APP-001",
+          target: "APP-002",
+          label: "Sign in with Google",
+        },
+        {
+          id: "E-002",
+          source: "APP-001",
+          target: "APP-004",
+          label: "Footer contact link",
+        },
+        {
+          id: "E-003",
+          source: "APP-002",
+          target: "APP-101",
+          label: "OAuth success redirect",
+        },
+        {
+          id: "E-003B",
+          source: "APP-101",
+          target: "NAV-001",
+          label: "Enter authenticated shell",
+        },
+        {
+          id: "E-004",
+          source: "APP-002",
+          target: "APP-003",
+          label: "Unauthorized redirect",
+        },
+        {
+          id: "E-005",
+          source: "APP-003",
+          target: "APP-002",
+          label: "Switch account",
+        },
+        {
+          id: "E-006",
+          source: "APP-003",
+          target: "APP-004",
+          label: "Request access",
+        },
+        {
+          id: "E-007",
+          source: "APP-003",
+          target: "APP-001",
+          label: "Return home",
+        },
+        {
+          id: "E-008",
+          source: "APP-101",
+          target: "APP-104",
+          label: "Quick action",
+        },
+        {
+          id: "E-009",
+          source: "APP-101",
+          target: "APP-103",
+          label: "Quick action",
+        },
+        {
+          id: "E-010",
+          source: "APP-101",
+          target: "APP-114",
+          label: "Quick action",
+        },
+        {
+          id: "E-011",
+          source: "APP-101",
+          target: "APP-108",
+          label: "Quick action",
+        },
+        {
+          id: "E-012",
+          source: "APP-101",
+          target: "WIZ-303",
+          label: "First-run guidance",
+        },
+        {
+          id: "E-013",
+          source: "APP-103",
+          target: "MOD-204",
+          label: "Export action",
+        },
+        {
+          id: "E-014",
+          source: "APP-104",
+          target: "WIZ-301",
+          label: "Start upload",
+        },
+        {
+          id: "E-015",
+          source: "APP-107",
+          target: "MOD-204",
+          label: "Export action",
+        },
+        {
+          id: "E-016",
+          source: "APP-108",
+          target: "MOD-204",
+          label: "Export action",
+        },
+        {
+          id: "E-017",
+          source: "APP-109",
+          target: "APP-110",
+          label: "Open category chart",
+        },
+        {
+          id: "E-018",
+          source: "APP-113",
+          target: "MOD-209",
+          label: "Add/Edit/Delete fund",
+        },
+        {
+          id: "E-019",
+          source: "APP-114",
+          target: "MOD-208",
+          label: "Add/Edit bill",
+        },
+        {
+          id: "E-020",
+          source: "APP-114",
+          target: "MOD-203",
+          label: "Delete confirmation",
+        },
+        {
+          id: "E-021",
+          source: "APP-115",
+          target: "MOD-210",
+          label: "Add budget rule",
+        },
+        {
+          id: "E-023",
+          source: "APP-118",
+          target: "MOD-205",
+          label: "Save settings",
+        },
+        {
+          id: "E-024",
+          source: "APP-118",
+          target: "APP-120",
+          label: "Backup/restore access",
+        },
+        {
+          id: "E-025",
+          source: "APP-120",
+          target: "WIZ-302",
+          label: "Restore flow",
+        },
+        {
+          id: "E-026",
+          source: "WIZ-302",
+          target: "MOD-206",
+          label: "Step 2 confirmation",
+        },
+        {
+          id: "E-027",
+          source: "MOD-206",
+          target: "MOD-207",
+          label: "Step 3 confirmation",
+        },
+        {
+          id: "E-028",
+          source: "WIZ-301",
+          target: "MOD-201",
+          label: "Step 4 conflict review",
+        },
+        {
+          id: "E-029",
+          source: "MOD-201",
+          target: "MOD-202",
+          label: "Proceed after conflict resolution",
+        },
+        {
+          id: "E-030",
+          source: "WIZ-301",
+          target: "MOD-202",
+          label: "Step 5 category review",
+        },
+        {
+          id: "E-031",
+          source: "WIZ-301",
+          target: "APP-107",
+          label: "View in transactions",
+        },
+        {
+          id: "E-032",
+          source: "APP-901",
+          target: "APP-001",
+          label: "Go Home action",
+        },
+        {
+          id: "E-033",
+          source: "APP-901",
+          target: "APP-102",
+          label: "Go to Dashboard action",
+        },
+        {
+          id: "E-034",
+          source: "APP-902",
+          target: "APP-102",
+          label: "Dashboard fallback",
+        },
+      ];
+
+      const centralizedNavTargets = nodes
+        .filter(
+          (n) =>
+            n.id.startsWith("APP-1") &&
+            n.id !== "APP-101" &&
+            n.roles.includes("Owner/Administrator"),
+        )
+        .map((n) => n.id);
+
+      centralizedNavTargets.forEach((targetId, idx) => {
+        edges.push({
+          id: `E-NAV-${idx + 1}`,
+          source: "NAV-001",
+          target: targetId,
+          label: "Global nav access",
+          kind: "global-entry",
+        });
+      });
+
+      const cyElements = [
+        ...nodes.map((n) => ({ data: { ...n, label: `${n.id}\n${n.name}` } })),
+        ...edges.map((e) => ({ data: e })),
+      ];
+
+      const moduleOrder = [
+        "Public Access",
+        "Authentication",
+        "Core App",
+        "Transactions & Aggregation",
+        "Analytics",
+        "Finance Operations",
+        "Settings & Admin",
+        "Wizards",
+        "Dialogs",
+        "System",
+      ];
+
+      function nodeColor(moduleName) {
+        const key = modules[moduleName]?.color || "#64748b";
+        return (
+          getComputedStyle(document.documentElement)
+            .getPropertyValue(key.replace("var(", "").replace(")", ""))
+            .trim() || "#64748b"
+        );
+      }
+
+      const cy = cytoscape({
+        container: document.getElementById("cy"),
+        elements: cyElements,
+        style: [
+          {
+            selector: "node",
+            style: {
+              "background-color": (ele) => nodeColor(ele.data("module")),
+              "border-color": "#16324f",
+              "border-width": 1,
+              shape: "round-rectangle",
+              width: 205,
+              height: 82,
+              label: "data(label)",
+              "font-size": 11,
+              "font-weight": 600,
+              color: "#ffffff",
+              "text-wrap": "wrap",
+              "text-max-width": 180,
+              "text-valign": "center",
+              "text-halign": "center",
+              "text-outline-color": "#10253b",
+              "text-outline-width": 1,
+              "overlay-opacity": 0,
+              "shadow-blur": 16,
+              "shadow-opacity": 0.25,
+              "shadow-color": "#243b53",
+              "shadow-offset-x": 0,
+              "shadow-offset-y": 5,
+            },
+          },
+          {
+            selector: "node[type = 'Dialog']",
+            style: {
+              shape: "round-tag",
+              width: 195,
+              height: 72,
+            },
+          },
+          {
+            selector: "node[type = 'Wizard']",
+            style: {
+              shape: "cut-rectangle",
+              width: 195,
+              height: 78,
+            },
+          },
+          {
+            selector: "edge",
+            style: {
+              width: 1.8,
+              "line-color": "#8092a8",
+              "target-arrow-color": "#8092a8",
+              "target-arrow-shape": "triangle",
+              "curve-style": "bezier",
+              label: "data(label)",
+              "font-size": 9,
+              color: "#324e6b",
+              "text-background-color": "#ffffff",
+              "text-background-opacity": 0.85,
+              "text-background-padding": 2,
+              "text-margin-y": -4,
+            },
+          },
+          {
+            selector: "edge[kind = 'global-entry']",
+            style: {
+              "line-style": "dashed",
+              width: 1.2,
+              "line-color": "#9aa8ba",
+              "target-arrow-color": "#9aa8ba",
+            },
+          },
+          {
+            selector: ".dim",
+            style: {
+              opacity: 0.14,
+            },
+          },
+          {
+            selector: ".focus",
+            style: {
+              opacity: 1,
+              "border-width": 3,
+              "border-color": "#0f172a",
+              "line-color": "#0f172a",
+              "target-arrow-color": "#0f172a",
+              "z-index": 999,
+            },
+          },
+          {
+            selector: ".search-hit",
+            style: {
+              "border-width": 4,
+              "border-color": "#f8fafc",
+              "shadow-color": "#111827",
+              "shadow-opacity": 0.9,
+              "shadow-blur": 24,
+            },
+          },
+          {
+            selector: ".hidden-node",
+            style: {
+              display: "none",
+            },
+          },
+        ],
+        layout: {
+          name: "breadthfirst",
+          directed: true,
+          roots: ["APP-001"],
+          spacingFactor: 1.45,
+          avoidOverlap: true,
+          padding: 70,
+          animate: true,
+          animationDuration: 500,
+        },
+        wheelSensitivity: 0.18,
+      });
+
+      const moduleVisible = {};
+      moduleOrder.forEach((m) => {
+        moduleVisible[m] = true;
+      });
+
+      function applyVisibility() {
+        const phase = document.getElementById("phaseFilter").value;
+        const role = document.getElementById("roleFilter").value;
+        const type = document.getElementById("typeFilter").value;
+
+        cy.nodes().forEach((n) => {
+          const okModule = moduleVisible[n.data("module")];
+          const okPhase = phase === "all" || n.data("phase") === phase;
+          const okRole =
+            role === "all" || (n.data("roles") || []).includes(role);
+          const okType = type === "all" || n.data("type") === type;
+          n.toggleClass(
+            "hidden-node",
+            !(okModule && okPhase && okRole && okType),
+          );
+        });
+
+        cy.edges().forEach((e) => {
+          const show =
+            !e.source().hasClass("hidden-node") &&
+            !e.target().hasClass("hidden-node");
+          e.toggleClass("hidden-node", !show);
+        });
+
+        cy.resize();
+        cy.fit(cy.elements(":visible"), 70);
+        renderSummary();
+      }
+
+      function clearHighlightState() {
+        cy.elements().removeClass("dim");
+        cy.elements().removeClass("focus");
+        cy.nodes().removeClass("search-hit");
+      }
+
+      function focusConnected(node) {
+        clearHighlightState();
+        cy.elements().addClass("dim");
+        node.removeClass("dim").addClass("focus");
+        const connected = node.closedNeighborhood();
+        connected.removeClass("dim").addClass("focus");
+      }
+
+      function getConnections(nodeId) {
+        const incoming = edges
+          .filter((e) => e.target === nodeId)
+          .map((e) => e.source);
+        const outgoing = edges
+          .filter((e) => e.source === nodeId)
+          .map((e) => e.target);
+        const uniqueConnected = Array.from(new Set([...incoming, ...outgoing]));
+        return { incoming, outgoing, uniqueConnected };
+      }
+
+      function nodeLabel(id) {
+        const n = nodes.find((x) => x.id === id);
+        return n ? `${n.id} - ${n.name}` : id;
+      }
+
+      function renderDetails(nodeData) {
+        const title = document.getElementById("detailsTitle");
+        const subtitle = document.getElementById("detailsSubtitle");
+        const content = document.getElementById("detailsContent");
+
+        if (!nodeData) {
+          title.textContent = "Select a node";
+          subtitle.textContent =
+            "Click any page, wizard, or dialog node to inspect relationships and references.";
+          content.innerHTML = '<p class="muted">No page selected.</p>';
+          return;
+        }
+
+        const { incoming, outgoing, uniqueConnected } = getConnections(
+          nodeData.id,
+        );
+
+        title.textContent = `${nodeData.id} - ${nodeData.name}`;
+        subtitle.textContent = `${nodeData.type} in ${nodeData.module}`;
+
+        const refs = (nodeData.refs || []).map((r) => `<li>${r}</li>`).join("");
+        const roleChips = (nodeData.roles || [])
+          .map((r) => `<span class="chip">${r}</span>`)
+          .join("");
+        const parentList = incoming.length
+          ? incoming.map((id) => `<li>${nodeLabel(id)}</li>`).join("")
+          : '<li class="muted">None documented</li>';
+        const childList = outgoing.length
+          ? outgoing.map((id) => `<li>${nodeLabel(id)}</li>`).join("")
+          : '<li class="muted">None documented</li>';
+        const connectedList = uniqueConnected.length
+          ? uniqueConnected.map((id) => `<li>${nodeLabel(id)}</li>`).join("")
+          : '<li class="muted">None documented</li>';
+
+        content.innerHTML = `
+        <div class="block">
+          <h3>Description</h3>
+          <div>${nodeData.description}</div>
+        </div>
+        <div class="block">
+          <h3>Route</h3>
+          <div>${nodeData.route || "Not explicitly specified"}</div>
+        </div>
+        <div class="block">
+          <h3>Phase</h3>
+          <div>${nodeData.phase}</div>
+        </div>
+        <div class="block">
+          <h3>User Roles</h3>
+          <div class="chip-list">${roleChips || '<span class="muted">Not explicitly specified</span>'}</div>
+        </div>
+        <div class="block">
+          <h3>Parent Pages</h3>
+          <ul class="connections-list">${parentList}</ul>
+        </div>
+        <div class="block">
+          <h3>Child Pages</h3>
+          <ul class="connections-list">${childList}</ul>
+        </div>
+        <div class="block">
+          <h3>Connected Pages</h3>
+          <ul class="connections-list">${connectedList}</ul>
+        </div>
+        <div class="block">
+          <h3>References</h3>
+          <ul class="connections-list">${refs}</ul>
+        </div>
+      `;
+      }
+
+      function renderSummary() {
+        const visibleNodes = cy.nodes(":visible");
+        const visibleEdges = cy.edges(":visible");
+
+        const visibleNodeIds = new Set(visibleNodes.map((n) => n.id()));
+        const visibleModules = new Set(
+          visibleNodes.map((n) => n.data("module")),
+        );
+        const visibleRoles = new Set();
+
+        visibleNodes.forEach((n) => {
+          (n.data("roles") || []).forEach((r) => visibleRoles.add(r));
+        });
+
+        const inMap = {};
+        const outMap = {};
+        visibleNodes.forEach((n) => {
+          inMap[n.id()] = 0;
+          outMap[n.id()] = [];
+        });
+
+        visibleEdges.forEach((e) => {
+          const s = e.data("source");
+          const t = e.data("target");
+          if (visibleNodeIds.has(s) && visibleNodeIds.has(t)) {
+            inMap[t] += 1;
+            outMap[s].push(t);
+          }
+        });
+
+        const roots = Object.keys(inMap).filter((id) => inMap[id] === 0);
+
+        function depthFrom(id, visited = new Set()) {
+          if (visited.has(id)) return 0;
+          visited.add(id);
+          const children = outMap[id] || [];
+          if (!children.length) return 1;
+          const childDepth = Math.max(
+            ...children.map((c) => depthFrom(c, new Set(visited))),
+          );
+          return 1 + childDepth;
+        }
+
+        const maxDepth = roots.length
+          ? Math.max(...roots.map((r) => depthFrom(r)))
+          : 0;
+
+        document.getElementById("summaryCards").innerHTML = `
+        <div class="metric"><h3>Total Pages/Nodes</h3><p>${visibleNodes.length}</p></div>
+        <div class="metric"><h3>Total Modules</h3><p>${visibleModules.size}</p></div>
+        <div class="metric"><h3>Total Links</h3><p>${visibleEdges.length}</p></div>
+        <div class="metric"><h3>Max Navigation Depth</h3><p>${maxDepth}</p></div>
+        <div class="metric"><h3>User Roles</h3><p>${visibleRoles.size}</p></div>
+      `;
+      }
+
+      function buildLegend() {
+        const legend = document.getElementById("legend");
+        legend.innerHTML = "";
+        moduleOrder.forEach((moduleName) => {
+          const item = document.createElement("button");
+          item.className = "legend-item";
+          item.dataset.module = moduleName;
+          item.dataset.disabled = "false";
+          item.innerHTML = `<span class="dot" style="background:${nodeColor(moduleName)}"></span>${moduleName}`;
+          item.addEventListener("click", () => {
+            moduleVisible[moduleName] = !moduleVisible[moduleName];
+            item.dataset.disabled = moduleVisible[moduleName]
+              ? "false"
+              : "true";
+            applyVisibility();
+          });
+          legend.appendChild(item);
+        });
+      }
+
+      function buildRoleFilter() {
+        const roleFilter = document.getElementById("roleFilter");
+        const roles = Array.from(
+          new Set(nodes.flatMap((n) => n.roles || [])),
+        ).sort();
+        roles.forEach((role) => {
+          const opt = document.createElement("option");
+          opt.value = role;
+          opt.textContent = role;
+          roleFilter.appendChild(opt);
+        });
+      }
+
+      function applySearch() {
+        const term = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+        cy.nodes().removeClass("search-hit");
+
+        if (!term) {
+          return;
+        }
+
+        const hits = cy.nodes().filter((n) => {
+          const fields = [
+            n.data("id") || "",
+            n.data("name") || "",
+            n.data("route") || "",
+            n.data("module") || "",
+          ]
+            .join(" ")
+            .toLowerCase();
+          return fields.includes(term);
+        });
+
+        if (hits.length) {
+          hits.addClass("search-hit");
+          clearHighlightState();
+          cy.elements().addClass("dim");
+          hits.removeClass("dim").addClass("focus");
+          hits.connectedEdges().removeClass("dim").addClass("focus");
+          hits
+            .connectedEdges()
+            .connectedNodes()
+            .removeClass("dim")
+            .addClass("focus");
+          cy.fit(hits.union(hits.connectedEdges()), 120);
+        }
+      }
+
+      function downloadBlob(filename, blob) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        URL.revokeObjectURL(link.href);
+        document.body.removeChild(link);
+      }
+
+      function exportPng() {
+        const png64 = cy.png({ scale: 2.5, bg: "#ffffff", full: true });
+        const link = document.createElement("a");
+        link.href = png64;
+        link.download = `finker-app-map-${new Date().toISOString().slice(0, 10)}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function exportSvg() {
+        if (typeof cy.svg !== "function") {
+          alert("SVG export is unavailable in this browser session.");
+          return;
+        }
+        const svgText = cy.svg({ scale: 1, full: true, bg: "#ffffff" });
+        const blob = new Blob([svgText], {
+          type: "image/svg+xml;charset=utf-8",
+        });
+        downloadBlob(
+          `finker-app-map-${new Date().toISOString().slice(0, 10)}.svg`,
+          blob,
+        );
+      }
+
+      cy.on("tap", "node", (evt) => {
+        const node = evt.target;
+        focusConnected(node);
+        renderDetails(node.data());
+      });
+
+      cy.on("mouseover", "node", (evt) => {
+        const node = evt.target;
+        cy.elements().removeClass("focus");
+        cy.elements().addClass("dim");
+        node.closedNeighborhood().removeClass("dim").addClass("focus");
+      });
+
+      cy.on("mouseout", "node", () => {
+        if (!document.getElementById("searchInput").value.trim()) {
+          clearHighlightState();
+        }
+      });
+
+      cy.on("tap", (evt) => {
+        if (evt.target === cy) {
+          clearHighlightState();
+          renderDetails(null);
+        }
+      });
+
+      document.getElementById("fitBtn").addEventListener("click", () => {
+        cy.fit(cy.elements(":visible"), 70);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        document.getElementById("searchInput").value = "";
+        clearHighlightState();
+        cy.fit(cy.elements(":visible"), 70);
+        renderDetails(null);
+      });
+
+      document.getElementById("collapseBtn").addEventListener("click", () => {
+        Object.keys(moduleVisible).forEach((k) => {
+          moduleVisible[k] = false;
+        });
+        document.querySelectorAll(".legend-item").forEach((el) => {
+          el.dataset.disabled = "true";
+        });
+        applyVisibility();
+      });
+
+      document.getElementById("expandBtn").addEventListener("click", () => {
+        Object.keys(moduleVisible).forEach((k) => {
+          moduleVisible[k] = true;
+        });
+        document.querySelectorAll(".legend-item").forEach((el) => {
+          el.dataset.disabled = "false";
+        });
+        applyVisibility();
+      });
+
+      document
+        .getElementById("clearSearchBtn")
+        .addEventListener("click", () => {
+          document.getElementById("searchInput").value = "";
+          clearHighlightState();
+          cy.fit(cy.elements(":visible"), 70);
+        });
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", applySearch);
+      document
+        .getElementById("phaseFilter")
+        .addEventListener("change", applyVisibility);
+      document
+        .getElementById("roleFilter")
+        .addEventListener("change", applyVisibility);
+      document
+        .getElementById("typeFilter")
+        .addEventListener("change", applyVisibility);
+
+      document.getElementById("pngBtn").addEventListener("click", exportPng);
+      document.getElementById("svgBtn").addEventListener("click", exportSvg);
+      document
+        .getElementById("pdfBtn")
+        .addEventListener("click", () => window.print());
+
+      buildLegend();
+      buildRoleFilter();
+      applyVisibility();
+      renderDetails(null);
+
+      setTimeout(() => {
+        cy.layout({
+          name: "breadthfirst",
+          directed: true,
+          roots: ["APP-001"],
+          spacingFactor: 1.45,
+          avoidOverlap: true,
+          padding: 70,
+          animate: true,
+          animationDuration: 500,
+        }).run();
+        cy.fit(cy.elements(":visible"), 70);
+      }, 150);
+    </script>
+  </body>
+</html>

@@ -464,32 +464,6 @@ Every requirement reference maps back to the SRS (FR-01 through FR-17 and NFR se
 
 ---
 
-## APP-117 — Global Transaction Search
-
-**FR reference:** FR-16  
-**Build phase:** Phase 2
-
-**User Stories**
-
-- As the owner, I can search across all bank tables simultaneously using free text or filters.
-- As the owner, I can navigate from a search result to the transaction's source page in context.
-
-**Acceptance Criteria**
-
-- [ ] Search is accessible from the top navigation bar on all authenticated pages.
-- [ ] Input has 300 ms debounce before query fires.
-- [ ] Filters available: category (multi-select), date range, amount range (min/max), bank (multi-select).
-- [ ] Results table shows: Date, Description, Amount, Category, Bank, Source Table.
-- [ ] Each result row has a deep-link icon that navigates to the source bank page (APP-107) with the transaction in view.
-- [ ] Description match term is highlighted in results.
-- [ ] Result count is displayed above the table.
-- [ ] Empty state when no query entered: "Type to search across all transactions."
-- [ ] Empty state when no matches: "No transactions found. Try adjusting your filters."
-- [ ] Query timeout error shows with retry action.
-- [ ] On mobile, filters collapse into a slide-over sheet.
-
----
-
 ## APP-118 — Profile and Settings
 
 **FR reference:** FR-10  
@@ -811,51 +785,51 @@ Every requirement reference maps back to the SRS (FR-01 through FR-17 and NFR se
 
 > **Legend:** ● = required on this page | ○ = optional enhancement | — = not applicable
 
-| Component          | APP-001 | APP-002 | APP-003 | APP-004 | APP-101 | APP-102 | APP-103 | APP-104 | APP-107 | APP-108 | APP-109 | APP-110 | APP-111 | APP-112 | APP-113 | APP-114 | APP-115 | APP-116 | APP-117 | APP-118 | APP-119 | APP-120 |
-| ------------------ | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| Button (Primary)   | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Button (Secondary) | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ○       | ●       |
-| Button (Danger)    | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | ●       |
-| Icon Button        | —       | —       | ●       | —       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Toast              | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ○       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | —       | ●       |
-| Alert Banner       | ●       | ●       | —       | ●       | —       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | ●       | ●       | —       | ●       |
-| Modal Dialog       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | ●       | —       | ●       |
-| Status Badge       | —       | —       | ●       | —       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Data Table         | —       | —       | —       | —       | —       | —       | ●       | —       | ●       | ●       | ●       | ○       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Inline Editor      | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | ●       | —       | —       |
-| Filter Bar         | —       | —       | —       | —       | —       | ●       | ●       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       | —       | ●       | ●       | ●       | ●       | —       |
-| Filter Chip        | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       | —       | ●       | ●       | —       | ●       | —       |
-| Date Range Picker  | —       | —       | —       | —       | —       | ●       | ●       | —       | ●       | ●       | —       | —       | ●       | ●       | —       | ●       | ●       | —       | ●       | ●       | ●       | —       |
-| Year Picker        | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | —       | —       | —       |
-| Metric Card        | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | ●       | —       | ●       | ●       | —       | —       | ●       | ●       | —       | —       | —       | —       |
-| Chart Container    | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | ●       | —       | —       | —       | —       | —       |
-| Bar Chart          | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | ●       | —       | —       | —       | —       | —       |
-| Line / Trend Chart | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | ●       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       |
-| Donut / Pie Chart  | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
-| Progress Bar       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       |
-| Skeleton Loader    | —       | ●       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Spinner            | —       | ●       | —       | —       | —       | —       | —       | ●       | —       | ●       | ●       | —       | —       | —       | ●       | —       | —       | —       | ●       | —       | —       | ●       |
-| Accordion          | ●       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       |
-| Tabs               | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | ●       | —       | ●       | —       | —       |
-| File Uploader      | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
-| Stepper            | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       |
-| Checkbox Group     | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | —       | —       | —       | —       | ●       | —       | —       | —       |
-| Toggle Switch      | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | ●       | —       | —       |
-| Text Input         | —       | —       | —       | ●       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       |
-| Numeric Input      | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | ●       | —       | —       |
-| Select / Dropdown  | —       | —       | —       | ●       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       |
-| Multi-Select       | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       | ●       | —       | ●       | —       | —       | —       |
-| Search Input       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       |
-| Breadcrumb         | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Side Drawer        | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | ●       | —       | —       | —       | ●       | ●       | —       | —       | —       |
-| Diff Viewer        | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       |
-| Confidence Badge   | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
-| Source Table Badge | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       |
-| Lock Indicator     | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
-| Notification Bell  | —       | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Context Banner     | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
-| Empty State Panel  | ○       | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
-| Error Card         | —       | ●       | —       | ●       | —       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | —       | ●       | —       | —       | ●       |
+| Component          | APP-001 | APP-002 | APP-003 | APP-004 | APP-101 | APP-102 | APP-103 | APP-104 | APP-107 | APP-108 | APP-109 | APP-110 | APP-111 | APP-112 | APP-113 | APP-114 | APP-115 | APP-116 | APP-118 | APP-119 | APP-120 |
+| ------------------ | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Button (Primary)   | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Button (Secondary) | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ○       | ●       |
+| Button (Danger)    | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | ●       |
+| Icon Button        | —       | —       | ●       | —       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Toast              | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ○       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       |
+| Alert Banner       | ●       | ●       | —       | ●       | —       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | ●       | ●       | —       | ●       |
+| Modal Dialog       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | —       | ●       |
+| Status Badge       | —       | —       | ●       | —       | ●       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Data Table         | —       | —       | —       | —       | —       | —       | ●       | —       | ●       | ●       | ●       | ○       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Inline Editor      | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | ●       | —       | —       |
+| Filter Bar         | —       | —       | —       | —       | —       | ●       | ●       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       | —       | ●       | ●       | ●       | —       |
+| Filter Chip        | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       | —       | ●       | —       | ●       | —       |
+| Date Range Picker  | —       | —       | —       | —       | —       | ●       | ●       | —       | ●       | ●       | —       | —       | ●       | ●       | —       | ●       | ●       | —       | ●       | ●       | —       |
+| Year Picker        | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | —       | —       |
+| Metric Card        | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | ●       | —       | ●       | ●       | —       | —       | ●       | ●       | —       | —       | —       |
+| Chart Container    | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | ●       | —       | —       | —       | —       |
+| Bar Chart          | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | ●       | —       | —       | —       | —       |
+| Line / Trend Chart | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | ●       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       |
+| Donut / Pie Chart  | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Progress Bar       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       |
+| Skeleton Loader    | —       | ●       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Spinner            | —       | ●       | —       | —       | —       | —       | —       | ●       | —       | ●       | ●       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | ●       |
+| Accordion          | ●       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       |
+| Tabs               | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | ●       | ●       | —       | —       |
+| File Uploader      | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Stepper            | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       |
+| Checkbox Group     | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       |
+| Toggle Switch      | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | —       | —       |
+| Text Input         | —       | —       | —       | ●       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | ●       | —       | —       |
+| Numeric Input      | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | ●       | —       | —       |
+| Select / Dropdown  | —       | —       | —       | ●       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | ●       | ●       | ●       | ●       | ●       | —       | ●       | —       | —       |
+| Multi-Select       | —       | —       | —       | —       | —       | ●       | —       | —       | ●       | ●       | ●       | —       | ●       | ●       | —       | —       | ●       | —       | —       | —       | —       |
+| Search Input       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Breadcrumb         | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Side Drawer        | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | —       | —       | ●       | —       | —       | —       | ●       | —       | —       | —       |
+| Diff Viewer        | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       |
+| Confidence Badge   | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Source Table Badge | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Lock Indicator     | —       | —       | —       | —       | —       | —       | —       | —       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Notification Bell  | —       | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Context Banner     | —       | —       | —       | —       | —       | —       | —       | —       | —       | —       | ●       | ●       | —       | —       | —       | —       | —       | —       | —       | —       | —       |
+| Empty State Panel  | ○       | —       | —       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       |
+| Error Card         | —       | ●       | —       | ●       | —       | ●       | —       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | ●       | —       | ●       | —       | —       | —       | ●       |
 
 ---
 
@@ -891,7 +865,7 @@ Components marked ● on 10+ pages should be built and finalized first:
 2. **Auth-first**: nothing else can be built or tested without a working auth gate.
 3. **Data before UI**: ingest path (upload → conflict → category) must work before analytics pages have real data to render.
 4. **Template pages first**: APP-107 (Account Transactions) and APP-111 (Account Analytics) are templates; build once, instantiate many.
-5. **New requirements (FR-11 to FR-16) are Phase 2**: they improve value but are not core to daily use.
+5. **New requirements (FR-11 to FR-15) are Phase 2**: they improve value but are not core to daily use.
 
 ---
 
@@ -1010,12 +984,10 @@ Goal: New gap-analysis requirements that were not present in the legacy system.
 | P2-10   | Notification bell in nav bar with unread count and ARIA live region                   | All     | FR-13   | S               |
 | P2-11   | Alert lead-time setting in APP-118                                                    | APP-118 | FR-13   | S               |
 
-### Sprint 9 — Search and Observability
+### Sprint 9 — Observability
 
 | Task ID | Description                                                                           | APP-IDs | SRS ref | Est. complexity |
 | ------- | ------------------------------------------------------------------------------------- | ------- | ------- | --------------- |
-| P2-12   | APP-117 Global Search: debounced multi-table query, filters, result table             | APP-117 | FR-16   | L               |
-| P2-13   | Deep-link from search result to source page with transaction highlighted              | APP-107 | FR-16   | M               |
 | P2-14   | Audit log write path: record events for transaction, bill, settings, category changes | All     | FR-14   | M               |
 | P2-15   | APP-119 Audit Trail: table, date/entity filters, diff viewer                          | APP-119 | FR-14   | M               |
 
@@ -1044,7 +1016,7 @@ Sprint 6   Multi-table (FR-17), global analytics
 ─────────────────── MVP COMPLETE ───────────────────
 Sprint 7   Data export (FR-11)
 Sprint 8   Budgets (FR-12) + Alerts (FR-13)
-Sprint 9   Global search (FR-16) + Audit trail (FR-14)
+Sprint 9   Audit trail (FR-14)
 Sprint 10  Backup/restore (FR-15) + Offline (NFR)
 ─────────────────── PHASE 2 COMPLETE ───────────────
 ```
@@ -1080,19 +1052,19 @@ Sprint 10  Backup/restore (FR-15) + Offline (NFR)
 | FR-12 | Budget Goals                                | Phase 2 | Sprint 8   |
 | FR-13 | Alerts and Notifications                    | Phase 2 | Sprint 8   |
 | FR-14 | Audit Trail                                 | Phase 2 | Sprint 9   |
-| FR-16 | Global Search                               | Phase 2 | Sprint 9   |
-| FR-15 | Backup and Restore                          | Phase 2 | Sprint 10  |
+
+| FR-15 | Backup and Restore | Phase 2 | Sprint 10 |
 
 ---
 
 ## Open Questions That Block Specific Sprints
 
-| OQ                                          | Blocks                        | Sprint impact                                                                                     |
-| ------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- |
-| OQ-01 (unusual spend threshold)             | P2-08 alert engine            | Sprint 8 cannot complete unusual spend alert without this resolved                                |
-| OQ-02 (budget scope per-bank vs. global)    | P2-05/06 budget schema and UI | Sprint 8 schema design blocked                                                                    |
-| OQ-03 (backup granularity)                  | P2-16 backup API              | Sprint 10 scope unclear until resolved                                                            |
-| OQ-04 (search pagination)                   | P2-12 global search           | Sprint 9 UX and performance model blocked                                                         |
-| OQ-05 (category learning weighting)         | P1-08 learning engine         | Sprint 2 can build with flat weighting; resolve before Sprint 6 if decay model wanted             |
-| OQ-06 (fund config: in-app vs. config file) | P1-25 investments             | Sprint 5 — resolve before building fund management UI; in-app assumed as default                  |
-| OQ-07 (additional banks)                    | P1-03 parsers                 | Sprint 2 — safe to proceed with known 8 parsers; new parsers addable without architectural change |
+| OQ                                       | Blocks                        | Sprint impact                                                      |
+| ---------------------------------------- | ----------------------------- | ------------------------------------------------------------------ |
+| OQ-01 (unusual spend threshold)          | P2-08 alert engine            | Sprint 8 cannot complete unusual spend alert without this resolved |
+| OQ-02 (budget scope per-bank vs. global) | P2-05/06 budget schema and UI | Sprint 8 schema design blocked                                     |
+| OQ-03 (backup granularity)               | P2-16 backup API              | Sprint 10 scope unclear until resolved                             |
+
+| OQ-05 (category learning weighting) | P1-08 learning engine | Sprint 2 can build with flat weighting; resolve before Sprint 6 if decay model wanted |
+| OQ-06 (fund config: in-app vs. config file) | P1-25 investments | Sprint 5 — resolve before building fund management UI; in-app assumed as default |
+| OQ-07 (additional banks) | P1-03 parsers | Sprint 2 — safe to proceed with known 8 parsers; new parsers addable without architectural change |

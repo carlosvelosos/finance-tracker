@@ -45,7 +45,7 @@ In scope:
 - Investment portfolio tracking with market price refresh.
 - Recurring bills management.
 - User profile and workspace settings.
-- Data export, global search, budget goals, alerts, audit trail, and backup.
+- Data export, budget goals, alerts, audit trail, and backup.
 
 Out of scope:
 
@@ -606,29 +606,6 @@ The owner can create named snapshots of the database state and restore from any 
 
 ---
 
-## FR-16: Global Transaction Search `[NEW: G8]`
-
-### 3.16.1 Description
-
-A universal search interface allows the owner to find transactions across all banks and all periods by description, category, amount, or date without navigating to specific bank pages.
-
-### 3.16.2 User Stories
-
-- As the owner, I can search by merchant name and see all matching transactions across all banks and years.
-- As the owner, I can filter search results by category, date range, amount range, and bank.
-- As the owner, I can navigate directly from a search result to the bank page containing the transaction.
-
-### 3.16.3 Acceptance Criteria
-
-- Global search is accessible from the navigation bar on all pages.
-- Search queries all accessible transaction tables simultaneously.
-- Search supports: free-text description match, category filter, date range filter, amount range filter, and bank filter.
-- Results display: date, description, amount, category, bank, and source table.
-- Each result links to the transaction's source page in context.
-- Search is triggered on input with debouncing (minimum 300 ms delay).
-
----
-
 # 4. Non-Functional Requirements
 
 ## 4.1 Performance
@@ -639,7 +616,6 @@ A universal search interface allows the owner to find transactions across all ba
 | Transaction table render (up to 2,000 rows) | < 1 second                                |
 | Upload processing (up to 5,000 rows)        | < 10 seconds including conflict detection |
 | Category suggestion generation              | < 3 seconds                               |
-| Global search response                      | < 2 seconds                               |
 | Chart rendering                             | < 1.5 seconds                             |
 
 ## 4.2 Reliability
@@ -844,7 +820,6 @@ The following items were not fully resolved during stakeholder review and requir
 | OQ-01 | What is the alert threshold for "unusual spend"? (e.g. 2× category average, or user-configurable?)          | FR-13  |
 | OQ-02 | Should budget goals be set per-bank or globally per category across all banks?                              | FR-12  |
 | OQ-03 | Should the backup/restore feature target the full database or be selectable per table/bank?                 | FR-15  |
-| OQ-04 | Should global search results be paginated or fully loaded? (impacts UX and performance)                     | FR-16  |
 | OQ-05 | Should the category learning model use a weighted decay (recent transactions count more) or flat weighting? | FR-05  |
 | OQ-06 | Should investment fund configuration (add/remove/rename tickers) be managed in-app or via config file?      | FR-08  |
 | OQ-07 | Are there additional banks expected to be added in the near term that require new parsers?                  | FR-03  |
@@ -889,6 +864,5 @@ The following features were discovered in the existing codebase and **intentiona
 | FR-13                   | _(not present in codebase)_                                                                                                           | New — gap G3                         |
 | FR-14                   | _(not present in codebase)_                                                                                                           | New — gap G5                         |
 | FR-15                   | _(not present in codebase)_                                                                                                           | New — gap G6                         |
-| FR-16                   | _(not present in codebase)_                                                                                                           | New — gap G8                         |
 | NFR (theme persistence) | `components/ClientThemeLoader.tsx`                                                                                                    | Improved — gap G7                    |
 | NFR (access control)    | `components/protected-route.tsx`                                                                                                      | Improved — gap G4                    |

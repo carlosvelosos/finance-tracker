@@ -3,7 +3,7 @@
 import { useMemo, useState, useCallback } from "react";
 import Link from "next/link";
 import { Playfair_Display, Geist, Geist_Mono } from "next/font/google";
-import { Menu, Search, RefreshCcw } from "lucide-react";
+import { Menu, Search, RefreshCcw, X } from "lucide-react";
 import { useTableSelection } from "@/context/TableSelectionContext";
 import { useAggregatedTransactions } from "@/lib/hooks/useAggregatedTransactions";
 import { usePageState } from "@/lib/hooks/usePageState";
@@ -67,6 +67,16 @@ function formatCompactThousands(amount: number): string {
   })
     .format(amount)
     .toLowerCase();
+}
+
+function formatDateDot(dateText: string | null): string {
+  if (!dateText) return "N/A";
+  const date = new Date(dateText);
+  if (Number.isNaN(date.getTime())) return "N/A";
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}.${m}.${d}`;
 }
 
 function toMonthKey(dateText: string): string {
@@ -254,6 +264,22 @@ export default function Global2StitchMockupPage() {
     ).length;
   }, [transactions]);
 
+  const groupedTables = useMemo(() => {
+    const groups = new Map<string, typeof tables>();
+
+    tables.forEach((table) => {
+      const groupKey = table.name.includes("_")
+        ? table.name.split("_")[0]
+        : "OTHER";
+      if (!groups.has(groupKey)) {
+        groups.set(groupKey, []);
+      }
+      groups.get(groupKey)?.push(table);
+    });
+
+    return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [tables]);
+
   const handleRefresh = useCallback(async () => {
     await refetchTables();
     await refetchTransactions();
@@ -264,16 +290,16 @@ export default function Global2StitchMockupPage() {
 
   return (
     <div
-      className={`${bodyFont.className} bg-[#f8fafc] text-slate-700 overflow-x-hidden`}
+      className={`${bodyFont.className} overflow-x-hidden bg-[#f8fafc] text-slate-700`}
     >
-      <header className="sticky top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-slate-200 bg-[#f8fafc]/90 px-6 backdrop-blur-sm lg:px-16">
-        <div className="flex items-center gap-10">
+      <header className="sticky top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-slate-100 bg-[#f8fafc]/90 px-[24px] backdrop-blur-sm lg:px-[64px]">
+        <div className="flex items-center gap-16">
           <h1
             className={`${headingFont.className} text-2xl font-bold tracking-tight text-slate-700`}
           >
             FINKER
           </h1>
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-10 md:flex">
             <Link
               href="#"
               className="border-b border-slate-700 pb-1 text-xs font-semibold uppercase tracking-[0.24em] text-slate-700"
@@ -301,34 +327,37 @@ export default function Global2StitchMockupPage() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-5">
-          <button
-            type="button"
-            className="text-slate-500 transition-colors hover:text-slate-700"
-            aria-label="Search"
-          >
-            <Search size={18} />
-          </button>
-          <button
-            type="button"
-            className="text-slate-500 transition-colors hover:text-slate-700"
-            aria-label="Toggle data sources"
-            onClick={() => setShowSidebar((prev) => !prev)}
-          >
-            <Menu size={18} />
-          </button>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 text-[10px] font-bold">
-            {user?.email?.slice(0, 2).toUpperCase() || "JS"}
+        <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              className="text-slate-500 transition-colors hover:text-slate-700"
+              aria-label="Search"
+            >
+              <Search size={18} />
+            </button>
+            <button
+              type="button"
+              className="text-slate-500 transition-colors hover:text-slate-700"
+              aria-label="Toggle data sources"
+              onClick={() => setShowSidebar((prev) => !prev)}
+            >
+              <Menu size={18} />
+            </button>
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 text-[10px] font-bold">
+              {user?.email?.slice(0, 2).toUpperCase() || "JS"}
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-[1440px] gap-0 px-4 py-12 lg:px-6">
-        <div
-          className={`min-w-0 flex-1 transition-all duration-300 ${showSidebar ? "pr-8" : "pr-0"}`}
-        >
-          <div className="mx-auto max-w-5xl space-y-24">
-            <header className="mx-auto max-w-3xl space-y-6 text-center">
+      <main
+        className={`mx-auto max-w-5xl px-[24px] py-20 transition-[padding] duration-300 ${
+          showSidebar ? "xl:pr-[424px]" : "xl:pr-[24px]"
+        }`}
+      >
+        <div className="space-y-32">
+          <header className="mx-auto max-w-3xl space-y-6 text-center">
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500/70">
                 Consolidated Performance
               </span>
@@ -344,7 +373,7 @@ export default function Global2StitchMockupPage() {
               </p>
             </header>
 
-            <section className="space-y-10">
+          <section className="space-y-12">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-8">
                 <div className="space-y-1">
                   <h3
@@ -418,6 +447,7 @@ export default function Global2StitchMockupPage() {
                     <path d={chart.area} fill="url(#chartGradient)" />
                     <path
                       d={chart.line}
+                      className="line-glow"
                       fill="none"
                       stroke="#334155"
                       strokeWidth="2.5"
@@ -463,7 +493,7 @@ export default function Global2StitchMockupPage() {
               </div>
             </section>
 
-            <section className="space-y-10">
+          <section className="space-y-12">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-8">
                 <div className="space-y-1">
                   <h3
@@ -480,7 +510,7 @@ export default function Global2StitchMockupPage() {
                 </div>
               </div>
 
-              <div className="mx-auto max-w-3xl space-y-9 py-2">
+              <div className="mx-auto max-w-3xl space-y-10 py-4">
                 {expenseCategories.length > 0 ? (
                   expenseCategories.map((item, index) => (
                     <div key={item.category} className="group space-y-3">
@@ -526,7 +556,7 @@ export default function Global2StitchMockupPage() {
               </div>
             </section>
 
-            <section className="grid grid-cols-1 gap-x-16 gap-y-12 border-t border-slate-200 pt-16 md:grid-cols-3">
+          <section className="grid grid-cols-1 gap-x-16 gap-y-12 border-t border-slate-200 pt-20 md:grid-cols-3">
               <div className="space-y-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500/70">
                   Net Accumulation
@@ -582,7 +612,7 @@ export default function Global2StitchMockupPage() {
               </div>
             </section>
 
-            <section className="space-y-10">
+          <section className="space-y-12">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <h3
                   className={`${headingFont.className} text-3xl text-slate-700`}
@@ -597,7 +627,7 @@ export default function Global2StitchMockupPage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
                 {repositoryCards.length > 0 ? (
                   repositoryCards.map((table, index) => {
                     const sparkA = 35 - ((index + 1) % 4) * 4;
@@ -657,7 +687,7 @@ export default function Global2StitchMockupPage() {
               </div>
             </section>
 
-            <section className="space-y-10">
+          <section className="space-y-12">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-8">
                 <div className="space-y-1">
                   <h3
@@ -707,15 +737,7 @@ export default function Global2StitchMockupPage() {
                           <td
                             className={`${monoFont.className} whitespace-nowrap px-4 py-5 text-xs first:pl-0`}
                           >
-                            {row.Date
-                              ? new Date(row.Date)
-                                  .toLocaleDateString("en-US", {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                  })
-                                  .replaceAll("/", ".")
-                              : "N/A"}
+                            {formatDateDot(row.Date)}
                           </td>
                           <td
                             className={`${headingFont.className} px-4 py-5 text-slate-700 transition-all group-hover:italic`}
@@ -770,13 +792,13 @@ export default function Global2StitchMockupPage() {
                     className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500/60 transition-colors hover:text-slate-700"
                   >
                     Load More Entries
-                    <span aria-hidden="true">v</span>
+                    <span aria-hidden="true">▾</span>
                   </button>
                 </div>
               </div>
             </section>
 
-            <footer className="flex flex-col justify-between gap-8 border-t border-slate-200 pb-24 pt-16 md:flex-row">
+          <footer className="flex flex-col justify-between gap-8 border-t border-slate-200 pb-32 pt-20 md:flex-row">
               <div className="max-w-xs space-y-4">
                 <h1
                   className={`${headingFont.className} text-xl font-bold tracking-tight text-slate-700`}
@@ -819,99 +841,173 @@ export default function Global2StitchMockupPage() {
                   </Link>
                 </div>
               </div>
-            </footer>
+          </footer>
+        </div>
+      </main>
+
+      <aside
+        className={`sidebar-drawer fixed right-0 top-0 z-[60] flex h-full w-[400px] flex-col border-l border-slate-200 bg-white shadow-[0_0_80px_rgba(0,0,0,0.05)] ${
+          showSidebar ? "" : "sidebar-hidden"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 px-10 py-12">
+          <div className="space-y-1">
+            <h2 className={`${headingFont.className} text-2xl text-slate-700`}>
+              Data Sources
+            </h2>
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500/60">
+              Configure Active Repositories
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={() => setShowSidebar(false)}
+            className="text-slate-500 transition-colors hover:text-slate-700"
+            aria-label="Close data sources"
+          >
+            <X size={18} />
+          </button>
         </div>
 
-        <aside
-          className={`fixed right-0 top-[72px] z-40 h-[calc(100vh-72px)] w-[320px] border-l border-slate-200 bg-white/95 p-4 backdrop-blur-sm transition-transform duration-300 ${
-            showSidebar ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="flex h-full flex-col">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
-              <div>
-                <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-700">
-                  Data Sources
-                </h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  Select tables for the narrative view
-                </p>
-              </div>
-              <Button
-                onClick={handleRefresh}
-                variant="outline"
-                size="sm"
-                className="h-8 px-2"
-              >
-                <RefreshCcw size={14} className="mr-1" />
-                Refresh
-              </Button>
+        <div className="no-scrollbar flex-1 space-y-10 overflow-y-auto px-10 py-10">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-slate-700">
+                Selected Tables
+              </h3>
+              <span className={`${monoFont.className} text-[10px] text-slate-500/60`}>
+                {selectedTables.length} selected
+              </span>
             </div>
 
-            <div className="mb-3 flex gap-2">
+            <div className="flex gap-2">
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1"
+                className="h-9 flex-1 border-slate-300 bg-white text-[10px] uppercase tracking-[0.2em]"
                 onClick={selectAllTables}
               >
-                Select All
+                Select all
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1"
+                className="h-9 flex-1 border-slate-300 bg-white text-[10px] uppercase tracking-[0.2em]"
                 onClick={deselectAllTables}
               >
                 Clear
               </Button>
             </div>
 
-            <div className="mb-3 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              {transactionsLoading
-                ? "Loading selected table transactions..."
-                : `${selectedTables.length} selected table${selectedTables.length === 1 ? "" : "s"}`}
-            </div>
-
-            <div className="space-y-2 overflow-y-auto pr-1">
-              {tables.map((table) => (
-                <label
-                  key={table.name}
-                  className="block cursor-pointer rounded-md border border-slate-200 bg-white p-3 transition-colors hover:bg-slate-50"
-                >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={selectedTables.includes(table.name)}
-                      onChange={() => toggleTableSelection(table.name)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-slate-700">
-                        {table.displayName || table.name}
-                      </p>
-                      <p className="mt-1 text-[11px] text-slate-500">
-                        {table.transactionCount ?? 0} rows
-                      </p>
-                    </div>
-                  </div>
-                </label>
-              ))}
-
-              {tables.length === 0 && (
-                <div className="rounded-md border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
-                  No tables discovered for this account.
-                </div>
-              )}
-            </div>
+            <Button
+              onClick={handleRefresh}
+              variant="outline"
+              size="sm"
+              className="h-9 w-full border-slate-300 bg-white text-[10px] uppercase tracking-[0.2em]"
+            >
+              <RefreshCcw size={13} className="mr-2" />
+              {transactionsLoading ? "Refreshing..." : "Refresh data"}
+            </Button>
           </div>
-        </aside>
-      </main>
+
+          <div className="space-y-6">
+            {groupedTables.map(([groupKey, groupTables]) => (
+              <div key={groupKey} className="space-y-1">
+                <div className="flex items-end justify-between border-b border-slate-100 pb-3">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-slate-700">
+                    {groupKey} family
+                  </h4>
+                  <span className={`${monoFont.className} text-[10px] text-slate-500/60`}>
+                    {
+                      groupTables.filter((table) =>
+                        selectedTables.includes(table.name),
+                      ).length
+                    }{" "}
+                    selected
+                  </span>
+                </div>
+
+                {groupTables.map((table) => {
+                  const selected = selectedTables.includes(table.name);
+
+                  return (
+                    <label
+                      key={table.name}
+                      className={`group flex cursor-pointer items-center justify-between rounded-lg px-4 py-3 transition-colors ${
+                        selected ? "bg-stone-100" : "hover:bg-stone-50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-4">
+                        <input
+                          type="checkbox"
+                          checked={selected}
+                          onChange={() => toggleTableSelection(table.name)}
+                          className="h-4 w-4 rounded-none border-slate-300 text-slate-700 focus:ring-0"
+                        />
+                        <div className="min-w-0">
+                          <p
+                            className={`${monoFont.className} truncate text-sm ${
+                              selected
+                                ? "font-bold italic text-slate-700"
+                                : "font-normal text-slate-500"
+                            }`}
+                          >
+                            {table.name}
+                          </p>
+                          <p className="text-[10px] text-slate-500/60">
+                            {table.transactionCount ?? 0} rows
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-sm text-slate-400 transition-opacity group-hover:opacity-100 md:opacity-0">
+                        {selected ? "✓" : "→"}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            ))}
+
+            {tables.length === 0 && (
+              <div className="rounded-lg border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
+                No tables discovered for this account.
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="space-y-4 border-t border-slate-100 bg-[#f8fafc]/60 p-10">
+          <button
+            type="button"
+            className="w-full bg-slate-700 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-slate-800"
+            onClick={handleRefresh}
+          >
+            Update Narrative
+          </button>
+          <button
+            type="button"
+            className="w-full border border-slate-300 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-slate-700 transition-colors hover:bg-white"
+          >
+            Export View
+          </button>
+        </div>
+      </aside>
 
       <style jsx global>{`
         .no-scrollbar::-webkit-scrollbar {
           display: none;
+        }
+
+        .sidebar-drawer {
+          transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-hidden {
+          transform: translateX(100%);
+        }
+
+        .line-glow {
+          filter: drop-shadow(0px 4px 4px rgba(51, 65, 85, 0.1));
         }
       `}</style>
     </div>

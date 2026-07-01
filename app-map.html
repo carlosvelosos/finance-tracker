@@ -239,13 +239,126 @@
         min-height: 0;
       }
 
+      .backend-wrap {
+        grid-area: map;
+        position: relative;
+        overflow: hidden;
+        min-height: 0;
+        display: none;
+      }
+
+      .backend-wrap.active {
+        display: block;
+      }
+
+      .map-wrap.hidden {
+        display: none;
+      }
+
       #cy {
         width: 100%;
         height: 100%;
         min-height: 480px;
       }
 
+      #backendMap {
+        width: 100%;
+        height: 100%;
+        min-height: 480px;
+        overflow: auto;
+        padding: 12px;
+      }
+
+      .backend-grid {
+        display: grid;
+        grid-template-columns: 1fr 160px 1fr;
+        gap: 12px;
+        min-height: 100%;
+      }
+
+      .backend-column {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fbfdff;
+        padding: 10px;
+      }
+
+      .backend-column h3 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+        letter-spacing: 0.45px;
+      }
+
+      .backend-item {
+        border-radius: 10px;
+        border: 1px solid #cad8ea;
+        background: #ffffff;
+        padding: 8px;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+
+      .backend-item .title {
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+
+      .backend-item .subtitle {
+        color: var(--muted);
+      }
+
+      .backend-links-col {
+        border: 1px dashed #b6c4d8;
+        border-radius: 12px;
+        background: #f5f9ff;
+        padding: 10px;
+        overflow: auto;
+      }
+
+      .backend-link {
+        font-size: 11px;
+        margin-bottom: 8px;
+        color: #25486a;
+        padding: 6px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 1px solid #d3dfef;
+      }
+
+      .backend-link strong {
+        color: #0e2b46;
+      }
+
+      .backend-section-title {
+        margin: 0 0 8px;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+        letter-spacing: 0.45px;
+      }
+
+      .backend-section-divider {
+        height: 1px;
+        background: #d3dfef;
+        margin: 10px 0;
+      }
+
       .map-hint {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 6px 9px;
+        font-size: 12px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .backend-hint {
         position: absolute;
         bottom: 10px;
         left: 10px;
@@ -398,6 +511,8 @@
           </p>
         </div>
         <div class="header-actions">
+          <button class="btn" id="appMapViewBtn">App Map</button>
+          <button class="btn" id="backendMapViewBtn">Backend Map</button>
           <button class="btn" id="fitBtn">Fit View</button>
           <button class="btn" id="resetBtn">Reset Highlights</button>
           <button class="btn" id="collapseBtn">Collapse All Modules</button>
@@ -457,6 +572,14 @@
         <div class="map-hint">
           Drag nodes, scroll to zoom, drag canvas to pan, click any page for
           details.
+        </div>
+      </section>
+
+      <section class="backend-wrap card" id="backendWrap">
+        <div id="backendMap"></div>
+        <div class="backend-hint">
+          Backend map shows page-to-service data access for the future
+          application.
         </div>
       </section>
 
@@ -1306,6 +1429,356 @@
         "System",
       ];
 
+      const backendServices = [
+        {
+          id: "BKS-001",
+          name: "AuthAccessService",
+          area: "Auth & Access",
+          data: "sessions, allowlist config",
+        },
+        {
+          id: "BKS-002",
+          name: "IngestionService",
+          area: "Upload Pipeline",
+          data: "parser output, transaction tables, import logs",
+        },
+        {
+          id: "BKS-003",
+          name: "ConflictService",
+          area: "Deduplication",
+          data: "target table comparisons, confidence tiers",
+        },
+        {
+          id: "BKS-004",
+          name: "CategoryLearningService",
+          area: "Categorization",
+          data: "historical corpus, category locks",
+        },
+        {
+          id: "BKS-005",
+          name: "AggregationService",
+          area: "Global/Custom Views",
+          data: "selected source tables, computed aggregates",
+        },
+        {
+          id: "BKS-006",
+          name: "AnalyticsService",
+          area: "Dashboards & Charts",
+          data: "KPI datasets, trends, monthly rollups",
+        },
+        {
+          id: "BKS-007",
+          name: "InvestmentsService",
+          area: "Investments",
+          data: "funds, monthly NAV, refresh timestamps",
+        },
+        {
+          id: "BKS-008",
+          name: "RecurringBillsService",
+          area: "Bills",
+          data: "yearly bill matrix, per-month status/method/value",
+        },
+        {
+          id: "BKS-009",
+          name: "SettingsService",
+          area: "Profile & Settings",
+          data: "account labels, active flags, theme, alert lead time",
+        },
+        {
+          id: "BKS-010",
+          name: "AlertsService",
+          area: "Phase 2 Alerts",
+          data: "alert computations, dismiss states",
+        },
+        {
+          id: "BKS-011",
+          name: "AuditService",
+          area: "Phase 2 Audit",
+          data: "append-only audit events",
+        },
+        {
+          id: "BKS-012",
+          name: "BackupRestoreService",
+          area: "Phase 2 Backup",
+          data: "snapshots, restore jobs, pin metadata",
+        },
+        {
+          id: "BKS-013",
+          name: "ExportService",
+          area: "Phase 2 Export",
+          data: "CSV/XLSX/PDF exports",
+        },
+      ];
+
+      const authenticationServiceIds = new Set(["BKS-001"]);
+      const financialDataServiceIds = new Set(
+        backendServices
+          .map((service) => service.id)
+          .filter((serviceId) => !authenticationServiceIds.has(serviceId)),
+      );
+
+      const backendFlows = [
+        {
+          page: "APP-002",
+          service: "BKS-001",
+          action: "session + allowlist redirect decision",
+        },
+        {
+          page: "APP-003",
+          service: "BKS-001",
+          action: "signout/switch-account handling",
+        },
+        {
+          page: "APP-004",
+          service: "BKS-001",
+          action: "public contact submission validation",
+        },
+        { page: "APP-101", service: "BKS-002", action: "last import metrics" },
+        {
+          page: "APP-101",
+          service: "BKS-006",
+          action: "health and launchpad metrics",
+        },
+        {
+          page: "APP-102",
+          service: "BKS-006",
+          action: "dashboard datasets by date range",
+        },
+        {
+          page: "APP-103",
+          service: "BKS-006",
+          action: "yearly monthly summary matrix",
+        },
+        {
+          page: "APP-103",
+          service: "BKS-013",
+          action: "PDF export generation",
+        },
+        {
+          page: "APP-104",
+          service: "BKS-002",
+          action: "source registry + recent upload history",
+        },
+        {
+          page: "WIZ-301",
+          service: "BKS-002",
+          action: "parse preview + commit workflow",
+        },
+        { page: "WIZ-301", service: "BKS-003", action: "conflict analysis" },
+        {
+          page: "WIZ-301",
+          service: "BKS-004",
+          action: "category suggestions and resolution",
+        },
+        {
+          page: "APP-107",
+          service: "BKS-002",
+          action: "source-table transaction query",
+        },
+        {
+          page: "APP-107",
+          service: "BKS-004",
+          action: "inline category updates + locks",
+        },
+        { page: "APP-107", service: "BKS-013", action: "filtered export" },
+        {
+          page: "APP-108",
+          service: "BKS-005",
+          action: "global aggregation read/refresh",
+        },
+        { page: "APP-108", service: "BKS-013", action: "global view export" },
+        {
+          page: "APP-109",
+          service: "BKS-005",
+          action: "custom selected-table aggregation",
+        },
+        {
+          page: "APP-110",
+          service: "BKS-005",
+          action: "selected-table category totals",
+        },
+        {
+          page: "APP-111",
+          service: "BKS-006",
+          action: "per-account analytics tabs",
+        },
+        {
+          page: "APP-112",
+          service: "BKS-006",
+          action: "cross-bank comparative analytics",
+        },
+        {
+          page: "APP-113",
+          service: "BKS-007",
+          action: "fund CRUD + refresh + NAV edits",
+        },
+        {
+          page: "APP-114",
+          service: "BKS-008",
+          action: "bills matrix and per-cell updates",
+        },
+        {
+          page: "APP-115",
+          service: "BKS-009",
+          action: "budget rule persistence",
+        },
+        {
+          page: "APP-116",
+          service: "BKS-010",
+          action: "alerts query and dismissal",
+        },
+        {
+          page: "APP-118",
+          service: "BKS-009",
+          action: "settings load/save confirmation",
+        },
+        {
+          page: "APP-119",
+          service: "BKS-011",
+          action: "audit query and diff payloads",
+        },
+        {
+          page: "APP-120",
+          service: "BKS-012",
+          action: "snapshot list/create/pin/restore",
+        },
+        {
+          page: "WIZ-302",
+          service: "BKS-012",
+          action: "restore execution pipeline",
+        },
+      ];
+
+      function renderBackendMap() {
+        const container = document.getElementById("backendMap");
+        const pageNodes = nodes
+          .filter((n) => n.id.startsWith("APP-") || n.id.startsWith("WIZ-"))
+          .map((n) => ({ id: n.id, name: n.name, module: n.module }));
+
+        const pageCards = pageNodes
+          .map(
+            (p) => `
+            <div class="backend-item">
+              <div class="title">${p.id} - ${p.name}</div>
+              <div class="subtitle">${p.module}</div>
+            </div>`,
+          )
+          .join("");
+
+        const serviceCards = backendServices
+          .map(
+            (s) => `
+            <div class="backend-item">
+              <div class="title">${s.id} - ${s.name}</div>
+              <div class="subtitle">${s.area}</div>
+              <div class="subtitle">Data: ${s.data}</div>
+            </div>`,
+          )
+          .join("");
+
+        const authenticationServiceCards = backendServices
+          .filter((s) => authenticationServiceIds.has(s.id))
+          .map(
+            (s) => `
+            <div class="backend-item">
+              <div class="title">${s.id} - ${s.name}</div>
+              <div class="subtitle">${s.area}</div>
+              <div class="subtitle">Data: ${s.data}</div>
+            </div>`,
+          )
+          .join("");
+
+        const financialDataServiceCards = backendServices
+          .filter((s) => financialDataServiceIds.has(s.id))
+          .map(
+            (s) => `
+            <div class="backend-item">
+              <div class="title">${s.id} - ${s.name}</div>
+              <div class="subtitle">${s.area}</div>
+              <div class="subtitle">Data: ${s.data}</div>
+            </div>`,
+          )
+          .join("");
+
+        const authenticationFlows = backendFlows.filter((f) =>
+          authenticationServiceIds.has(f.service),
+        );
+
+        const financialDataFlows = backendFlows.filter((f) =>
+          financialDataServiceIds.has(f.service),
+        );
+
+        const authLinkCards = authenticationFlows
+          .map(
+            (f) =>
+              `<div class="backend-link"><strong>${f.page}</strong> -> <strong>${f.service}</strong><br>${f.action}</div>`,
+          )
+          .join("");
+
+        const financialDataLinkCards = financialDataFlows
+          .map(
+            (f) =>
+              `<div class="backend-link"><strong>${f.page}</strong> -> <strong>${f.service}</strong><br>${f.action}</div>`,
+          )
+          .join("");
+
+        container.innerHTML = `
+          <div class="backend-grid">
+            <div class="backend-column">
+              <h3>Future Pages / Wizards</h3>
+              ${pageCards}
+            </div>
+            <div class="backend-links-col">
+              <h3 class="backend-section-title">Authentication Access Flows</h3>
+              ${authLinkCards || '<div class="backend-link">No authentication flows mapped.</div>'}
+              <div class="backend-section-divider"></div>
+              <h3 class="backend-section-title">Financial Data Access Flows</h3>
+              ${financialDataLinkCards || '<div class="backend-link">No financial data flows mapped.</div>'}
+            </div>
+            <div class="backend-column">
+              <h3>Authentication Backend Services</h3>
+              ${authenticationServiceCards}
+              <div class="backend-section-divider"></div>
+              <h3>Financial Data Backend Services</h3>
+              ${financialDataServiceCards}
+            </div>
+          </div>
+        `;
+      }
+
+      function setMapMode(mode) {
+        const appMap = document.querySelector(".map-wrap");
+        const backendWrap = document.getElementById("backendWrap");
+        const fitBtn = document.getElementById("fitBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const collapseBtn = document.getElementById("collapseBtn");
+        const expandBtn = document.getElementById("expandBtn");
+        const appMapViewBtn = document.getElementById("appMapViewBtn");
+        const backendMapViewBtn = document.getElementById("backendMapViewBtn");
+
+        if (mode === "backend") {
+          appMap.classList.add("hidden");
+          backendWrap.classList.add("active");
+          fitBtn.style.display = "none";
+          resetBtn.style.display = "none";
+          collapseBtn.style.display = "none";
+          expandBtn.style.display = "none";
+          appMapViewBtn.classList.remove("primary");
+          backendMapViewBtn.classList.add("primary");
+          renderBackendMap();
+          return;
+        }
+
+        appMap.classList.remove("hidden");
+        backendWrap.classList.remove("active");
+        fitBtn.style.display = "";
+        resetBtn.style.display = "";
+        collapseBtn.style.display = "";
+        expandBtn.style.display = "";
+        backendMapViewBtn.classList.remove("primary");
+        appMapViewBtn.classList.add("primary");
+      }
+
       function nodeColor(moduleName) {
         const key = modules[moduleName]?.color || "#64748b";
         return (
@@ -1809,6 +2282,13 @@
         .getElementById("typeFilter")
         .addEventListener("change", applyVisibility);
 
+      document
+        .getElementById("appMapViewBtn")
+        .addEventListener("click", () => setMapMode("app"));
+      document
+        .getElementById("backendMapViewBtn")
+        .addEventListener("click", () => setMapMode("backend"));
+
       document.getElementById("pngBtn").addEventListener("click", exportPng);
       document.getElementById("svgBtn").addEventListener("click", exportSvg);
       document
@@ -1819,6 +2299,7 @@
       buildRoleFilter();
       applyVisibility();
       renderDetails(null);
+      setMapMode("app");
 
       setTimeout(() => {
         cy.layout({

@@ -1,1 +1,0 @@
-border-2 border-[#00ffae] - green glowing 

@@ -1,5 +1,5 @@
 import { AuthProvider } from "../context/AuthContext";
-import "./globals.css";
+import "./global.css";
 import NavbarWrapper from "./NavbarWrapper"; // We'll create this component
 import { Toaster } from "@/components/ui/sonner";
 import ClientThemeLoader from "@/components/ClientThemeLoader";

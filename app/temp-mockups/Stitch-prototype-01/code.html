@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FINKER | Your Financial Narrative</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts: Serif for Headings, Sans for Body -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Geist:wght@100..900&amp;family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#334155",
+                        "on-primary": "#ffffff",
+                        "background": "#f8fafc",
+                        "surface": "#ffffff",
+                        "accent-sand": "#f5f5f4",
+                        "accent-warm": "#fafaf9",
+                        "on-surface": "#334155",
+                        "on-surface-variant": "#64748b",
+                        "outline": "#e2e8f0",
+                        "outline-variant": "#f1f5f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "row-height-standard": "72px",
+                        "container-padding": "64px",
+                        "row-height-dense": "40px"
+                    },
+                    "fontFamily": {
+                        "serif": ["'Playfair Display'", "serif"],
+                        "sans": ["'Geist'", "sans-serif"],
+                        "mono": ["'Geist Mono'", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        h1, h2, h3, .serif-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+        .sidebar-drawer {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-hidden {
+            transform: translateX(100%);
+        }
+        .area-gradient {
+            fill: url(#chartGradient);
+        }
+        .line-glow {
+            filter: drop-shadow(0px 4px 4px rgba(51, 65, 85, 0.1));
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden">
+<!-- TopAppBar: Minimalist Editorial Header -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-container-padding h-row-height-standard bg-background/90 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-16">
+<h1 class="text-2xl font-bold tracking-tight text-primary">FINKER</h1>
+<nav class="hidden md:flex gap-10 items-center">
+<a class="text-xs uppercase tracking-widest font-semibold text-primary border-b border-primary pb-1" href="#">Journal</a>
+<a class="text-xs uppercase tracking-widest font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Ledger</a>
+<a class="text-xs uppercase tracking-widest font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Analysis</a>
+<a class="text-xs uppercase tracking-widest font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Config</a>
+</nav>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" id="toggleSidebar">menu_open</button>
+<div class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-[10px] font-bold cursor-pointer">JS</div>
+</div>
+</div>
+</header>
+<!-- Main Narrative Flow -->
+<main class="max-w-5xl mx-auto px-gutter py-20 space-y-32">
+<!-- Hero Header -->
+<header class="text-center space-y-6 max-w-3xl mx-auto">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-on-surface-variant/60">Consolidated Performance</span>
+<h2 class="text-6xl md:text-7xl font-serif text-primary leading-tight">Your Financial Narrative</h2>
+<p class="text-lg text-on-surface-variant font-light leading-relaxed">
+            A refined overview of your asset evolution across aggregated repositories. 
+            Balance, flow, and kinetic growth captured in a single editorial perspective.
+        </p>
+</header>
+<!-- Primary Visualization: Refined Line Graph -->
+<section class="space-y-12">
+<div class="flex justify-between items-end border-b border-outline-variant pb-8">
+<div class="space-y-1">
+<h3 class="text-2xl font-serif text-primary">Monthly Asset Evolution</h3>
+<p class="text-sm text-on-surface-variant">Aggregate value trajectory over the current fiscal quarter</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-emerald-600">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Growth Optimized
+            </div>
+</div>
+<div class="aspect-[21/9] w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#334155" stop-opacity="0.05"></stop>
+<stop offset="100%" stop-color="#334155" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="100" y2="100"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="200" y2="200"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="300" y2="300"></line>
+<!-- Area Fill -->
+<path class="area-gradient" d="M0 350 Q 150 320 300 340 T 600 200 T 1000 150 L 1000 400 L 0 400 Z"></path>
+<!-- Main Line -->
+<path class="line-glow" d="M0 350 Q 150 320 300 340 T 600 200 T 1000 150" fill="none" stroke="#334155" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Data Points -->
+<circle cx="300" cy="340" fill="white" r="4" stroke="#334155" stroke-width="2"></circle>
+<circle cx="600" cy="200" fill="white" r="4" stroke="#334155" stroke-width="2"></circle>
+<circle cx="1000" cy="150" fill="#334155" r="4"></circle>
+</svg>
+<!-- Axis Labels -->
+<div class="absolute bottom-[-32px] w-full flex justify-between text-[10px] uppercase tracking-widest text-on-surface-variant/40 font-bold">
+<span>April 2026</span>
+<span>May 2026</span>
+<span>June 2026</span>
+<span>July 2026</span>
+</div>
+</div>
+</section>
+<!-- Expense Categories: Refined Horizontal List Section -->
+<section class="space-y-12">
+<div class="flex justify-between items-end border-b border-outline-variant pb-8">
+<div class="space-y-1">
+<h3 class="text-2xl font-serif text-primary">Expense Categories</h3>
+<p class="text-sm text-on-surface-variant">Functional allocation of outflow across primary domains</p>
+</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">
+                Period: Q2 2026
+            </div>
+</div>
+<div class="max-w-3xl mx-auto space-y-10 py-4">
+<!-- Housing -->
+<div class="group space-y-3">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary group-hover:italic transition-all">Housing</p>
+<p class="text-sm font-mono text-on-surface-variant/60">$2,450.00</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-primary/80">38.2%</span>
+</div>
+<div class="w-full h-[2px] bg-primary/5 overflow-hidden">
+<div class="h-full bg-primary transition-all duration-1000 ease-out" style="width: 38.2%"></div>
+</div>
+</div>
+<!-- Food -->
+<div class="group space-y-3">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary group-hover:italic transition-all">Food</p>
+<p class="text-sm font-mono text-on-surface-variant/60">$1,120.00</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-primary/80">17.5%</span>
+</div>
+<div class="w-full h-[2px] bg-primary/5 overflow-hidden">
+<div class="h-full bg-on-surface-variant/60 transition-all duration-1000 ease-out" style="width: 17.5%"></div>
+</div>
+</div>
+<!-- Entertainment -->
+<div class="group space-y-3">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary group-hover:italic transition-all">Entertainment</p>
+<p class="text-sm font-mono text-on-surface-variant/60">$980.00</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-primary/80">15.3%</span>
+</div>
+<div class="w-full h-[2px] bg-primary/5 overflow-hidden">
+<div class="h-full bg-on-surface-variant/40 transition-all duration-1000 ease-out" style="width: 15.3%"></div>
+</div>
+</div>
+<!-- Transport -->
+<div class="group space-y-3">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary group-hover:italic transition-all">Transport</p>
+<p class="text-sm font-mono text-on-surface-variant/60">$820.00</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-primary/80">12.8%</span>
+</div>
+<div class="w-full h-[2px] bg-primary/5 overflow-hidden">
+<div class="h-full bg-on-surface-variant/40 transition-all duration-1000 ease-out" style="width: 12.8%"></div>
+</div>
+</div>
+<!-- Utilities -->
+<div class="group space-y-3">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary group-hover:italic transition-all">Utilities</p>
+<p class="text-sm font-mono text-on-surface-variant/60">$450.00</p>
+</div>
+<span class="text-[10px] font-mono font-bold text-primary/80">7.0%</span>
+</div>
+<div class="w-full h-[2px] bg-primary/5 overflow-hidden">
+<div class="h-full bg-on-surface-variant/20 transition-all duration-1000 ease-out" style="width: 7.0%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics: Focused & Spaced -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-x-16 gap-y-12 border-t border-outline-variant pt-20">
+<div class="space-y-4">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant/60">Net Accumulation</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-serif text-primary">22.7</span>
+<span class="text-xl font-light text-on-surface-variant italic">k</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">The total positive value identified across all active repository streams.</p>
+</div>
+<div class="space-y-4">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant/60">System Throughput</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-serif text-primary">83</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Unique transaction nodes verified and aggregated in this session view.</p>
+</div>
+<div class="space-y-4">
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant/60">Active Sources</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-serif text-primary">02</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Selected data tables currently contributing to the narrative logic.</p>
+</div>
+</section>
+<!-- Active Repository Insights -->
+<section class="space-y-12">
+<div class="flex justify-between items-center">
+<h3 class="text-3xl font-serif text-primary">Detailed Repository Focus</h3>
+<button class="text-[10px] uppercase tracking-widest font-bold border-b border-transparent hover:border-primary transition-all">Expand All Insights</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Row 1 -->
+<div class="group border-l border-outline-variant pl-8 py-2 hover:border-primary transition-colors">
+<span class="text-[10px] font-mono text-on-surface-variant/60">TABLE ID: AM_202606</span>
+<h4 class="text-xl font-serif mt-2 mb-4 group-hover:italic transition-all">Late Spring Liquidity</h4>
+<div class="flex items-center gap-10">
+<div>
+<p class="text-2xl font-mono text-primary">+$4,816.15</p>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant/40 mt-1">Net Flow</p>
+</div>
+<div class="h-8 w-24">
+<svg class="w-full h-full" viewbox="0 0 100 40">
+<path d="M0 35 L20 25 L40 30 L60 10 L80 15 L100 5" fill="none" stroke="#334155" stroke-opacity="0.4" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="group border-l border-outline-variant pl-8 py-2 hover:border-primary transition-colors">
+<span class="text-[10px] font-mono text-on-surface-variant/60">TABLE ID: AM_202607</span>
+<h4 class="text-xl font-serif mt-2 mb-4 group-hover:italic transition-all">Midsummer Accumulation</h4>
+<div class="flex items-center gap-10">
+<div>
+<p class="text-2xl font-mono text-primary">+$17,855.72</p>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant/40 mt-1">Net Flow</p>
+</div>
+<div class="h-8 w-24">
+<svg class="w-full h-full" viewbox="0 0 100 40">
+<path d="M0 30 L20 35 L40 20 L60 25 L80 5 L100 10" fill="none" stroke="#334155" stroke-opacity="0.4" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Expenses Table: Variant 1 Integrated List -->
+<section class="space-y-12">
+<div class="flex justify-between items-end border-b border-outline-variant pb-8">
+<div class="space-y-1">
+<h3 class="text-3xl font-serif text-primary">Detailed Expenses</h3>
+<p class="text-sm text-on-surface-variant">A granular audit of ledger activities for the current view</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary text-xl">filter_list</button>
+<div class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">83 Transactions</div>
+</div>
+</div>
+<div class="w-full overflow-x-auto no-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline text-[10px] uppercase tracking-widest font-bold text-on-surface-variant/60">
+<th class="py-6 px-4 first:pl-0">Date</th>
+<th class="py-6 px-4">Description</th>
+<th class="py-6 px-4 text-right">Amount</th>
+<th class="py-6 px-4 text-right">Balance</th>
+<th class="py-6 px-4">Category</th>
+<th class="py-6 px-4">Responsible</th>
+<th class="py-6 px-4">Bank</th>
+<th class="py-6 px-4 last:pr-0">Comment</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-outline-variant/30 group hover:bg-accent-warm transition-colors">
+<td class="py-5 px-4 first:pl-0 font-mono text-xs">2026.07.12</td>
+<td class="py-5 px-4 font-serif text-primary group-hover:italic transition-all">Green Horizon Grocers</td>
+<td class="py-5 px-4 text-right font-mono font-bold text-primary">-$142.50</td>
+<td class="py-5 px-4 text-right font-mono text-on-surface-variant/60">$17,713.22</td>
+<td class="py-5 px-4 uppercase text-[10px] tracking-widest font-bold">Food</td>
+<td class="py-5 px-4 italic text-on-surface-variant">JS</td>
+<td class="py-5 px-4 text-on-surface-variant font-mono text-xs">HSBC_72</td>
+<td class="py-5 px-4 last:pr-0 text-xs text-on-surface-variant/40">Weekly provisions</td>
+</tr>
+<tr class="border-b border-outline-variant/30 group hover:bg-accent-warm transition-colors">
+<td class="py-5 px-4 first:pl-0 font-mono text-xs">2026.07.10</td>
+<td class="py-5 px-4 font-serif text-primary group-hover:italic transition-all">Metropolitan Transit</td>
+<td class="py-5 px-4 text-right font-mono font-bold text-primary">-$45.00</td>
+<td class="py-5 px-4 text-right font-mono text-on-surface-variant/60">$17,855.72</td>
+<td class="py-5 px-4 uppercase text-[10px] tracking-widest font-bold">Transport</td>
+<td class="py-5 px-4 italic text-on-surface-variant">JS</td>
+<td class="py-5 px-4 text-on-surface-variant font-mono text-xs">HSBC_72</td>
+<td class="py-5 px-4 last:pr-0 text-xs text-on-surface-variant/40">NFC Tap</td>
+</tr>
+<tr class="border-b border-outline-variant/30 group hover:bg-accent-warm transition-colors">
+<td class="py-5 px-4 first:pl-0 font-mono text-xs">2026.07.05</td>
+<td class="py-5 px-4 font-serif text-primary group-hover:italic transition-all">Azure Cloud Services</td>
+<td class="py-5 px-4 text-right font-mono font-bold text-primary">-$89.99</td>
+<td class="py-5 px-4 text-right font-mono text-on-surface-variant/60">$17,900.72</td>
+<td class="py-5 px-4 uppercase text-[10px] tracking-widest font-bold">Utilities</td>
+<td class="py-5 px-4 italic text-on-surface-variant">AM</td>
+<td class="py-5 px-4 text-on-surface-variant font-mono text-xs">CHASE_90</td>
+<td class="py-5 px-4 last:pr-0 text-xs text-on-surface-variant/40">Subscription renewal</td>
+</tr>
+<tr class="border-b border-outline-variant/30 group hover:bg-accent-warm transition-colors">
+<td class="py-5 px-4 first:pl-0 font-mono text-xs">2026.07.01</td>
+<td class="py-5 px-4 font-serif text-primary group-hover:italic transition-all">Capital Estates Ltd.</td>
+<td class="py-5 px-4 text-right font-mono font-bold text-primary">-$2,450.00</td>
+<td class="py-5 px-4 text-right font-mono text-on-surface-variant/60">$17,990.71</td>
+<td class="py-5 px-4 uppercase text-[10px] tracking-widest font-bold">Housing</td>
+<td class="py-5 px-4 italic text-on-surface-variant">JS</td>
+<td class="py-5 px-4 text-on-surface-variant font-mono text-xs">HSBC_72</td>
+<td class="py-5 px-4 last:pr-0 text-xs text-on-surface-variant/40">Primary lease payment</td>
+</tr>
+<tr class="border-b border-outline-variant/30 group hover:bg-accent-warm transition-colors">
+<td class="py-5 px-4 first:pl-0 font-mono text-xs">2026.06.28</td>
+<td class="py-5 px-4 font-serif text-primary group-hover:italic transition-all">Lumière Cinema</td>
+<td class="py-5 px-4 text-right font-mono font-bold text-primary">-$32.00</td>
+<td class="py-5 px-4 text-right font-mono text-on-surface-variant/60">$20,440.71</td>
+<td class="py-5 px-4 uppercase text-[10px] tracking-widest font-bold">Entertainment</td>
+<td class="py-5 px-4 italic text-on-surface-variant">AM</td>
+<td class="py-5 px-4 text-on-surface-variant font-mono text-xs">CHASE_90</td>
+<td class="py-5 px-4 last:pr-0 text-xs text-on-surface-variant/40">Private screening</td>
+</tr>
+</tbody>
+</table>
+<div class="py-10 flex justify-center">
+<button class="text-[10px] uppercase tracking-[0.3em] font-bold text-on-surface-variant/40 hover:text-primary transition-colors flex items-center gap-2">
+                    Load More Entries
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Footer Meta -->
+<footer class="pt-20 border-t border-outline-variant flex flex-col md:flex-row justify-between gap-8 pb-32">
+<div class="max-w-xs space-y-4">
+<h1 class="text-xl font-bold tracking-tight text-primary">FINKER</h1>
+<p class="text-xs text-on-surface-variant leading-relaxed italic">
+                A creative analytical tool for the discerning financier. Built on the principles of editorial clarity and data kineticism.
+            </p>
+</div>
+<div class="flex gap-16 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant/60">
+<div class="flex flex-col gap-3">
+<a class="hover:text-primary" href="#">Journal Index</a>
+<a class="hover:text-primary" href="#">Ledger Export</a>
+</div>
+<div class="flex flex-col gap-3">
+<a class="hover:text-primary" href="#">Methodology</a>
+<a class="hover:text-primary" href="#">System Status</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Slide-out Drawer Panel (Sources) -->
+<aside class="fixed right-0 top-0 h-full w-[400px] z-[60] bg-white border-l border-outline-variant shadow-[0_0_80px_rgba(0,0,0,0.05)] sidebar-drawer sidebar-hidden flex flex-col" id="sidebar">
+<!-- Drawer Header -->
+<div class="px-10 py-12 flex justify-between items-center border-b border-outline-variant">
+<div class="space-y-1">
+<h2 class="text-2xl font-serif text-primary">Data Sources</h2>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold">Configure Active Repositories</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" id="closeSidebar">close</button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto px-10 py-10 space-y-10 no-scrollbar">
+<!-- Family Group -->
+<div class="space-y-6">
+<div class="flex justify-between items-end border-b border-outline-variant pb-3">
+<h3 class="text-sm font-bold uppercase tracking-[0.15em]">AM Family</h3>
+<span class="text-[10px] font-mono text-primary/40">2 SELECTED</span>
+</div>
+<div class="space-y-1">
+<label class="flex items-center justify-between py-3 px-4 rounded-lg hover:bg-accent-warm cursor-pointer transition-colors group">
+<div class="flex items-center gap-4">
+<input class="rounded-none border-outline focus:ring-0 text-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm font-mono text-on-surface-variant group-hover:text-primary">AM_2024</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100">east</span>
+</label>
+<label class="flex items-center justify-between py-3 px-4 rounded-lg bg-accent-sand cursor-pointer group">
+<div class="flex items-center gap-4">
+<input checked="" class="rounded-none border-outline focus:ring-0 text-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm font-mono font-bold text-primary italic">AM_202606</span>
+</div>
+<span class="material-symbols-outlined text-sm text-primary">check</span>
+</label>
+<label class="flex items-center justify-between py-3 px-4 rounded-lg bg-accent-sand cursor-pointer group">
+<div class="flex items-center gap-4">
+<input checked="" class="rounded-none border-outline focus:ring-0 text-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm font-mono font-bold text-primary italic">AM_202607</span>
+</div>
+<span class="material-symbols-outlined text-sm text-primary">check</span>
+</label>
+</div>
+<p class="text-[10px] italic text-on-surface-variant/40 pl-4">+ 18 more archive tables</p>
+</div>
+<!-- Secondary Families -->
+<div class="space-y-4 pt-4">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/60 hover:border-primary transition-colors cursor-pointer group">
+<span class="text-xs uppercase tracking-widest font-bold text-on-surface-variant group-hover:text-primary">HB Family</span>
+<span class="material-symbols-outlined text-on-surface-variant/40 group-hover:text-primary">add</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/60 hover:border-primary transition-colors cursor-pointer group">
+<span class="text-xs uppercase tracking-widest font-bold text-on-surface-variant group-hover:text-primary">INACC Family</span>
+<span class="material-symbols-outlined text-on-surface-variant/40 group-hover:text-primary">add</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/60 hover:border-primary transition-colors cursor-pointer group">
+<span class="text-xs uppercase tracking-widest font-bold text-on-surface-variant group-hover:text-primary">B3 Family</span>
+<span class="material-symbols-outlined text-on-surface-variant/40 group-hover:text-primary">add</span>
+</div>
+</div>
+</div>
+<!-- Drawer Actions -->
+<div class="p-10 border-t border-outline-variant space-y-4 bg-background/50">
+<button class="w-full bg-primary text-on-primary py-4 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-slate-700 transition-colors">
+            Update Narrative
+        </button>
+<button class="w-full border border-primary/20 text-primary py-4 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white transition-colors">
+            Export View
+        </button>
+</div>
+</aside>
+<!-- Simple UI Scripts -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('toggleSidebar');
+        const closeBtn = document.getElementById('closeSidebar');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.remove('sidebar-hidden');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.add('sidebar-hidden');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                sidebar.classList.add('sidebar-hidden');
+            }
+        });
+    });
+</script>
+</body></html>
